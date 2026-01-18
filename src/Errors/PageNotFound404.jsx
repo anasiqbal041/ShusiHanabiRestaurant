@@ -1,11 +1,13 @@
-import { Helmet } from "react-helmet"
+import { Helmet } from "react-helmet-async"
 import { Link } from "react-router-dom"
 
 function PageNotFound() {
   return (
     <>
     <Helmet>
-      <title>404 | Page Not Found</title>
+      <title>404 | Page Not Found - Sushi Hanabi</title>
+      <meta name="robots" content="noindex, nofollow" />
+      <link rel="canonical" href="https://sushihanabi.uk/404" />
     </Helmet>
         <style dangerouslySetInnerHTML={{__html: "\n        @import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Fira+Mono:wght@500&display=swap');\n\n        body {\n            height: 95vh;\n            background: #000000;\n            text-align: center;\n            color: #E0E0E0;\n            font-family: 'Fira Mono', monospace;\n        }\n\n        h1 {\n            font-size: 2.5rem;\n            font-family: 'Permanent Marker', cursive;\n        }\n\n        div {\n            transform-style: preserve-3d;\n        }\n\n        svg {\n            width: clamp(300px, 70%, 600px);\n            height: 500px;\n\n        }\n\n        #rocket {\n\n            transform: translateY(750px);\n\n            animation: launch 2s ease-out forwards;\n        }\n\n        @keyframes launch {\n            from {\n                transform: translateY(750px);\n            }\n            to {\n                perspective: 500px;\n                transform: translateY(0px);\n            }\n        }\n\n        #stars {\n            animation: twinkling 2s linear;\n        }\n\n        @keyframes twinkling {\n\n            from {\n                transform: scale(0);\n            }\n            to {\n                transform: scale(1);\n            }\n        }\n\n        .text {\n            opacity: 0;\n            animation: appear 1s ease-in forwards;\n            animation-delay: 1.8s;\n        }\n\n        @keyframes appear {\n            from {\n                opacity: 0;\n            }\n            to {\n                opacity: 1;\n            }\n        }\n\n        a {\n            color: #F66947;\n            text-decoration: none;\n        }\n    " }} />
         <div>

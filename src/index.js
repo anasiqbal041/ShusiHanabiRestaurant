@@ -3,13 +3,16 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { StoreProvider } from './Utils/Store';
+import { HelmetProvider } from 'react-helmet-async';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
+    <HelmetProvider>
       <StoreProvider>
         <App />
-    </StoreProvider>
+      </StoreProvider>
+    </HelmetProvider>
   </React.StrictMode>
 );
 

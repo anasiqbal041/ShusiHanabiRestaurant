@@ -14,6 +14,9 @@ const initialState = {
   ContactInfo: localStorage.getItem("ContactInfo")
     ? JSON.parse(localStorage.getItem("ContactInfo"))
     : ContactInfo,
+  darkMode: localStorage.getItem("darkMode")
+    ? JSON.parse(localStorage.getItem("darkMode"))
+    : false,
 };
 
 function reducer(state, action) {
@@ -37,6 +40,10 @@ function reducer(state, action) {
       return { UserInfo: action.payload };
     case "ResetUserInfo":
       return { ...state, UserInfo: null };
+    case "ToggleDarkMode":
+      const newDarkMode = !state.darkMode;
+      localStorage.setItem("darkMode", JSON.stringify(newDarkMode));
+      return { ...state, darkMode: newDarkMode };
     default:
       return state;
   }

@@ -1,7 +1,7 @@
 const ContactInfo = {
-    contact_phone: "+923029677678",
-    contact_email: "zararanwar1234321@gmail.com",
-    address: "Abbottabad Khyber Pakhtun Khowa",
+    contact_phone: "07757122223",
+    contact_email: "sushihanabiltd@gmail.com",
+    address: "53 skyline village , Lime Harbour, E14 9TS",
     facebook: "https://facebook.com",
     twitter: "https://facebook.com",
     linkedin: "https://facebook.com",
