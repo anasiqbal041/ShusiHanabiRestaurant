@@ -8,11 +8,18 @@
 # testing
 /coverage
 
-# production
+# next.js
+/.next/
+/out/
 
+# production
+/build
 
 # misc
 .DS_Store
+.env
+.env.development
+.env*.local
 .env.local
 .env.development.local
 .env.test.local

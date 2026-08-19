@@ -1,88 +1,24 @@
 {
-  "name": "frontend",
-  "version": "0.1.0",
+  "name": "sushi-hanabi",
+  "version": "1.0.0",
   "private": true,
-  "dependencies": {
-    "@emotion/react": "^11.10.5",
-    "@emotion/styled": "^11.10.5",
-    "@mui/icons-material": "^5.11.0",
-    "@mui/material": "^5.11.6",
-    "@mui/x-date-pickers": "^5.0.15",
-    "@testing-library/jest-dom": "^5.17.0",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
-    "axios": "^1.7.4",
-    "bootstrap": "^5.3.3",
-    "dayjs": "^1.11.7",
-    "react": "^18.3.1",
-    "react-bootstrap": "^2.10.4",
-    "react-dom": "^18.3.1",
-    "react-helmet": "^6.1.0",
-    "react-helmet-async": "^2.0.5",
-    "react-icons": "^5.3.0",
-    "react-router-dom": "^6.26.1",
-    "react-scripts": "5.0.1",
-    "react-stripe-checkout": "^2.6.3",
-    "react-toastify": "^10.0.5",
-    "stripe": "^16.8.0",
-    "uuid": "^9.0.0",
-    "web-vitals": "^2.1.4"
-  },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "npx serve out",
+    "lint": "next lint"
   },
-  "reactSnap": {
-    "inlineCss": true,
-    "minifyHtml": {
-      "collapseWhitespace": false,
-      "removeComments": false
-    },
-    "puppeteerArgs": [
-      "--no-sandbox",
-      "--disable-setuid-sandbox",
-      "--disable-dev-shm-usage",
-      "--disable-gpu",
-      "--disable-web-security",
-      "--disable-features=IsolateOrigins,site-per-process"
-    ],
-    "skipThirdPartyRequests": true,
-    "puppeteerExecutablePath": null,
-    "waitFor": 10000,
-    "timeout": 180000,
-    "fixWebpackChunksIssue": false,
-    "removeStyleTags": false,
-    "removeScriptTags": false,
-    "cacheAjaxRequests": false,
-    "skip": [
-      "/",
-      "/menu"
-    ]
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "axios": "^1.7.4",
+    "next": "^14.2.25",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-toastify": "^10.0.5"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.0",
-    "gh-pages": "^5.0.0",
-    "react-snap": "^1.23.0",
-    "tailwindcss": "^3.2.4"
+    "@netlify/plugin-nextjs": "^5.15.13",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17"
   }
 }

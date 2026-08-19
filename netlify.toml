@@ -1,12 +1,49 @@
+# Static export deploy (like old CRA `build/` folder)
+# Local: npm run build  →  upload/publish the `out` folder
+
 [build]
   command = "npm run build"
-  publish = "build"
+  publish = "out"
 
-# Prerendering is handled by react-snap in package.json build script
-
-# Redirect all routes to index.html for React Router
 [[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+  from = "/menu-fullwidth"
+  to = "/menu"
+  status = 301
 
+[[redirects]]
+  from = "/menu-fullwidth/"
+  to = "/menu/"
+  status = 301
+
+[[redirects]]
+  from = "/menu-tabs"
+  to = "/menu/"
+  status = 301
+
+[[redirects]]
+  from = "/menu-tabs/"
+  to = "/menu/"
+  status = 301
+
+[[redirects]]
+  from = "/menu-sidebar"
+  to = "/menu/"
+  status = 301
+
+[[redirects]]
+  from = "/menu-sidebar/"
+  to = "/menu/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

@@ -1,6 +1,11 @@
-# https://www.robotstxt.org/robotstxt.html
 User-agent: *
 Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /order-success
+Disallow: /order-cancel
+Disallow: /menu-tabs
+Disallow: /menu-sidebar
+Disallow: /menu-fullwidth
 
-# Sitemap
 Sitemap: https://sushihanabi.uk/sitemap.xml

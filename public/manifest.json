@@ -1,27 +1,27 @@
 {
   "short_name": "Sushi Hanabi",
-  "name": "Sushi Hanabi - Premium Japanese Sushi Restaurant | London",
-  "description": "Premium Japanese sushi restaurant in London serving the finest quality dishes. Order online for delivery or visit us at 53 Skyline Village, Lime Harbour, E14 9TS.",
+  "name": "Sushi Hanabi — Sushi restaurant London E14",
+  "description": "Japanese sushi restaurant near Canary Wharf. Order online or visit 123 Meridian Place, London E14 9FF.",
   "icons": [
     {
       "src": "sushilogo.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
       "src": "sushilogo.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#dc2626",
-  "background_color": "#ffffff",
+  "theme_color": "#1a1512",
+  "background_color": "#1a1512",
   "categories": ["food", "restaurant", "dining"],
   "lang": "en-GB"
 }
