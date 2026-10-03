@@ -14,7 +14,6 @@ function Checkout() {
   const { cart } = state;
   const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [fulfilment, setFulfilment] = useState("collection");
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -47,12 +46,9 @@ function Checkout() {
       const payload = {
         customer: {
           ...form,
-          address:
-            fulfilment === "collection"
-              ? form.address
-                ? `Collection. Note: ${form.address}`
-                : "Collection — 123 Meridian Place, London E14 9FF"
-              : form.address,
+          address: form.address
+            ? `Collection. Note: ${form.address}`
+            : "Collection — 123 Meridian Place, London E14 9FF",
         },
         items: cart.map((item) => ({
           name: item.name,
@@ -129,36 +125,11 @@ function Checkout() {
 
           <div className="grid lg:grid-cols-5 gap-6 lg:gap-8">
             <form onSubmit={handleSubmit} className="lg:col-span-3 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl p-4 sm:p-5 md:p-8 space-y-5">
-              <div>
-                <h2 className="text-lg font-semibold text-gray-900 dark:text-white mb-3">
-                  Collection or delivery
-                </h2>
-                <div className="grid grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setFulfilment("collection")}
-                    className={`rounded-lg border px-4 py-3 text-sm font-semibold text-left ${
-                      fulfilment === "collection"
-                        ? "border-red-600 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300"
-                        : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200"
-                    }`}
-                  >
-                    Collection
-                    <span className="block font-normal text-xs mt-1 opacity-80">123 Meridian Place, E14</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFulfilment("delivery")}
-                    className={`rounded-lg border px-4 py-3 text-sm font-semibold text-left ${
-                      fulfilment === "delivery"
-                        ? "border-red-600 bg-red-50 dark:bg-red-950/40 text-red-700 dark:text-red-300"
-                        : "border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200"
-                    }`}
-                  >
-                    Delivery
-                    <span className="block font-normal text-xs mt-1 opacity-80">London postcode required</span>
-                  </button>
-                </div>
+              <div className="rounded-lg border border-red-200 dark:border-red-900/50 bg-red-50/80 dark:bg-red-950/30 px-4 py-3">
+                <p className="text-sm font-semibold text-gray-900 dark:text-white">Collection only</p>
+                <p className="text-xs text-gray-600 dark:text-gray-300 mt-1">
+                  Pick up from 123 Meridian Place, London E14 9FF.
+                </p>
               </div>
 
               <div>
@@ -211,19 +182,14 @@ function Checkout() {
                   </div>
                   <div>
                     <label htmlFor="address" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5">
-                      {fulfilment === "delivery" ? "Delivery address & postcode" : "Order note (optional)"}
+                      Order note (optional)
                     </label>
                     <textarea
                       id="address"
                       name="address"
                       rows="3"
-                      required={fulfilment === "delivery"}
-                      autoComplete="street-address"
-                      placeholder={
-                        fulfilment === "delivery"
-                          ? "Street, city, postcode"
-                          : "Allergies or collection time"
-                      }
+                      autoComplete="off"
+                      placeholder="Allergies or preferred collection time"
                       value={form.address}
                       onChange={handleChange}
                       className={`${fieldClass} resize-none`}

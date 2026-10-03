@@ -22,7 +22,7 @@ function TermsOfService() {
         <li>Prices are shown in GBP and may change without notice.</li>
         <li>Orders are subject to availability and restaurant acceptance.</li>
         <li>Payment is taken securely via Stripe at checkout.</li>
-        <li>Collection is from 123 Meridian Place, London E14 9FF unless delivery is arranged.</li>
+        <li>Online orders are for collection from 123 Meridian Place, London E14 9FF.</li>
         <li>Please tell us about allergies when ordering. Full allergen advice is available on request.</li>
       </ul>
 

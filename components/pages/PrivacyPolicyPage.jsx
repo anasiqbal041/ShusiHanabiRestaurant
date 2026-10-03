@@ -22,7 +22,7 @@ function PrivacyPolicy() {
       <h2 className="font-display text-2xl font-semibold text-gray-900 dark:text-white">2. What data we collect</h2>
       <p>Depending on how you use the site, we may collect:</p>
       <ul className="list-disc pl-5 space-y-1">
-        <li>Name, email, phone number and delivery/collection notes when you place an order or contact us</li>
+        <li>Name, email, phone number and collection notes when you place an order or contact us</li>
         <li>Payment-related information processed by Stripe (we do not store full card numbers on our servers)</li>
         <li>Technical data such as IP address, browser type, device and pages visited</li>
         <li>Cookie and similar technology data (see our <Link href="/cookie-policy" className="text-red-600 hover:underline">Cookie Policy</Link>)</li>
@@ -31,7 +31,7 @@ function PrivacyPolicy() {
       <h2 className="font-display text-2xl font-semibold text-gray-900 dark:text-white">3. How we use your data</h2>
       <ul className="list-disc pl-5 space-y-1">
         <li>To take and fulfil orders, process payments and communicate about your order</li>
-        <li>To respond to enquiries and reservation requests</li>
+        <li>To respond to enquiries about your order or visit</li>
         <li>To operate, secure and improve the website</li>
         <li>To show advertising (including Google AdSense) where enabled and where permitted by law</li>
         <li>To meet legal and accounting obligations</li>

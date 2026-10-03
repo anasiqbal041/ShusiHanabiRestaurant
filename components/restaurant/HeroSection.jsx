@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import MagneticButton from "@/components/motion/MagneticButton";
+import { SITE_FEATURES } from "@/lib/features";
 import { canUseMotionFX } from "@/lib/motion";
 
 function HeroSection() {
@@ -109,9 +110,11 @@ function HeroSection() {
             <MagneticButton as={Link} href="/menu" className="btn-outline-light rounded-full w-full sm:w-auto" data-cursor="order">
               Order online
             </MagneticButton>
-            <MagneticButton as={Link} href="/contact" className="btn-outline-light rounded-full w-full sm:w-auto" data-cursor="book">
-              Reserve a table
-            </MagneticButton>
+            {SITE_FEATURES.tableReservation ? (
+              <MagneticButton as={Link} href="/contact" className="btn-outline-light rounded-full w-full sm:w-auto" data-cursor="book">
+                Reserve a table
+              </MagneticButton>
+            ) : null}
           </div>
         </div>
       </div>

@@ -22,6 +22,7 @@ function CookieConsent() {
     } catch {
       /* ignore */
     }
+    window.dispatchEvent(new Event("sh-cookie-consent"));
     setVisible(false);
   };
 

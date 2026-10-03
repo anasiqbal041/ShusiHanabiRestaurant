@@ -1,6 +1,1 @@
-# Google AdSense ads.txt
-# After AdSense approval, replace YOUR_PUBLISHER_ID with your pub-XXXXXXXXXXXXXXXX
-# Example format (uncomment and edit):
-# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
-
-# Keep this file at https://sushihanabi.uk/ads.txt
+google.com, pub-3457693495857856, DIRECT, f08c47fec0942fa0

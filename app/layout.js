@@ -1,5 +1,6 @@
 import "./globals.css";
 import AppProviders from "@/components/AppProviders";
+import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
 import { buildMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata = {
@@ -26,6 +27,7 @@ export const metadata = {
     apple: "/sushilogo.png",
   },
   other: {
+    "google-adsense-account": ADSENSE_CLIENT_ID,
     "geo.region": "GB-LND",
     "geo.placename": "Isle of Dogs, London",
     "geo.position": "51.4968;-0.0156",
@@ -54,7 +56,7 @@ const jsonLd = {
       email: "sushihanabiltd@gmail.com",
       priceRange: "££",
       servesCuisine: ["Japanese", "Sushi"],
-      acceptsReservations: "True",
+      acceptsReservations: "False",
       currenciesAccepted: "GBP",
       paymentAccepted: "Cash, Credit Card, Stripe",
       hasMenu: `${SITE_URL}/menu`,
@@ -115,6 +117,8 @@ export default function RootLayout({ children }) {
     <html lang="en-GB">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="" />
+        <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossOrigin="" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
           rel="preconnect"

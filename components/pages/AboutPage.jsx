@@ -26,7 +26,7 @@ function AboutUs() {
                 and plates that look as considered as they taste.
               </p>
               <p>
-                Whether you are booking a table after work, celebrating with family, or ordering in, you will find a calm
+                Whether you are visiting after work, celebrating with family, or ordering for collection, you will find a calm
                 room, clear allergen advice on request, and straightforward service. Call 020 7987 7621 or visit us at
                 123 Meridian Place, London E14 9FF.
               </p>

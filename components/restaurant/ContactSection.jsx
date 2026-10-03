@@ -59,7 +59,7 @@ function ContactSection() {
             Contact <span className="text-red-600 dark:text-red-400">Us</span>
           </h2>
           <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-            Reservations, collection and catering — we are in Meridian Place, London E14.
+            Questions about collection or your order — we are in Meridian Place, London E14.
           </p>
         </div>
 
@@ -131,7 +131,7 @@ function ContactSection() {
               <p className="flex justify-between gap-4"><span>Friday – Saturday</span><span>11:00 – 23:00</span></p>
               <p className="flex justify-between gap-4"><span>Sunday</span><span>12:00 – 21:00</span></p>
               <p className="text-xs text-gray-500 dark:text-gray-400 pt-2">
-                Allergen information is available on request. Please tell us about any allergies when you book or order.
+                Allergen information is available on request. Please tell us about any allergies when you order.
               </p>
             </div>
 
@@ -192,7 +192,7 @@ function ContactSection() {
               />
               <textarea
                 name="message"
-                placeholder="Message / reservation request"
+                placeholder="Your message"
                 value={formData.message}
                 onChange={handleChange}
                 required
