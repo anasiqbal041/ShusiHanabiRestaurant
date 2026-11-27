@@ -1,258 +1,237 @@
 'use client';
-import { useState, useMemo, useCallback, memo, useContext, useRef } from "react";
-import { toast } from "react-toastify";
-import { Store } from "@/lib/store";
-import { formatMenuPrice, useMenu } from "@/lib/useMenu";
-import TiltCard from "./TiltCard";
-import ScrollReveal from "@/components/motion/ScrollReveal";
-import RevealText from "@/components/motion/RevealText";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { useMenu } from "@/lib/useMenu";
+import { BUSINESS } from "@/lib/site";
+import Icon from "@/components/ui/Icon";
+import ProductCard from "./ProductCard";
+import { useCartActions } from "./useCartActions";
 
-const MenuSection = memo(function MenuSection() {
-  const [activeCategory, setActiveCategory] = useState("all");
-  const { menuCategories, loading, error, reload } = useMenu();
-  const { dispatch } = useContext(Store);
-  const catScrollRef = useRef(null);
+const NAV_OFFSET = "calc(var(--site-chrome-h) + 72px)";
 
-  const scrollCats = (dir) => {
-    const el = catScrollRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * 240, behavior: "smooth" });
-  };
-
-  const handleAddToCart = useCallback(
-    (item, categoryId) => {
-      dispatch({
-        type: "CART_ADD",
-        payload: {
-          name: item.name,
-          price: item.price,
-          image: item.image,
-          categoryId,
-          itemId: String(item.id),
-          quantity: 1,
-        },
-      });
-      toast.success(`${item.name} added to cart`);
-    },
-    [dispatch]
+function SkeletonCard() {
+  return (
+    <div className="flex gap-4 rounded-2xl border border-line/10 bg-surface p-3 sm:flex-col sm:gap-0 sm:p-0">
+      <div className="order-2 aspect-square w-[112px] animate-pulse rounded-xl bg-fg/[0.06] sm:order-1 sm:aspect-[4/3] sm:w-auto sm:rounded-b-none" />
+      <div className="order-1 flex-1 space-y-2.5 sm:p-5">
+        <div className="h-5 w-2/3 animate-pulse rounded bg-fg/[0.08]" />
+        <div className="h-3.5 w-full animate-pulse rounded bg-fg/[0.06]" />
+        <div className="h-3.5 w-4/5 animate-pulse rounded bg-fg/[0.06]" />
+        <div className="flex justify-between pt-3">
+          <div className="h-5 w-14 animate-pulse rounded bg-fg/[0.08]" />
+          <div className="h-10 w-20 animate-pulse rounded-full bg-fg/[0.08]" />
+        </div>
+      </div>
+    </div>
   );
+}
 
-  const visibleCategories = useMemo(
-    () =>
-      menuCategories.filter(
-        (category) => activeCategory === "all" || activeCategory === category.id
-      ),
-    [menuCategories, activeCategory]
-  );
+function CategoryNav({ categories, activeId, onSelect }) {
+  const scroller = useRef(null);
+
+  // Keep the active pill visible without scrolling the page vertically.
+  useEffect(() => {
+    const wrap = scroller.current;
+    const pill = wrap?.querySelector(`[data-cat="${activeId}"]`);
+    if (!wrap || !pill) return;
+    const left = pill.offsetLeft - wrap.clientWidth / 2 + pill.clientWidth / 2;
+    wrap.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
+  }, [activeId]);
+
+  const nudge = (dir) => scroller.current?.scrollBy({ left: dir * 280, behavior: "smooth" });
 
   return (
-    <section id="menu" className="section-paper py-12 sm:py-16 md:py-24 relative overflow-x-hidden">
-      <div className="container mx-auto relative z-10">
-        <div className="text-center mb-10 md:mb-16">
-          <p className="text-brand-crimson font-semibold tracking-[0.2em] uppercase text-xs mb-3">
-            Fresh Selection
-          </p>
-          <RevealText
-            text="Our Menu"
-            className="font-display text-3xl sm:text-5xl md:text-6xl font-semibold text-gray-800 dark:text-white mb-4 justify-center"
-          />
-          <ScrollReveal variant="fade-up">
-            <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base md:text-lg max-w-2xl mx-auto">
-              Fresh sushi, sashimi and bento — prices in GBP. Add to basket and pay securely online.
-            </p>
-          </ScrollReveal>
-          <div className="mt-6 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 max-w-md sm:max-w-none mx-auto">
-            <a
-              href="/menudownload/menu.pdf"
-              download="Sushi-Hanabi-Menu.pdf"
-              data-cursor="menu"
-              className="inline-flex items-center justify-center gap-2 bg-brand-gold text-[#1a1512] hover:bg-yellow-400 font-semibold px-5 py-3 rounded-full shadow-md text-sm sm:text-base"
-            >
-              Download Menu (PDF)
-            </a>
-            <button
-              type="button"
-              onClick={() => reload(false)}
-              className="text-sm font-semibold text-brand-crimson hover:underline px-2 py-2"
-            >
-              Refresh menu
-            </button>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="text-center py-16 text-gray-500">Loading menu...</div>
-        ) : error ? (
-          <div className="text-center py-16">
-            <p className="text-red-600 mb-4">{error}</p>
-            <button
-              type="button"
-              onClick={() => reload(false)}
-              className="bg-brand-crimson text-white px-5 py-2 font-semibold"
-            >
-              Try again
-            </button>
-          </div>
-        ) : menuCategories.length === 0 ? (
-          <div className="text-center py-16 text-gray-500">
-            Menu coming soon. Please check back shortly.
-          </div>
-        ) : null}
-      </div>
-
-      {!loading && !error && menuCategories.length > 0 ? (
-        <>
-          <div className="menu-cat-sticky sticky z-40 mb-8 md:mb-14">
-            <div className="flex items-center gap-2 w-full max-w-7xl mx-auto">
-              <button
-                type="button"
-                onClick={() => scrollCats(-1)}
-                className="hidden sm:inline-flex shrink-0 w-10 h-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-brand-gold/25 hover:border-brand-gold hover:text-brand-gold transition"
-                aria-label="Previous categories"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-
-              <div
-                ref={catScrollRef}
-                data-native-scroll
-                className="menu-cat-scroll flex flex-nowrap gap-2 sm:gap-3 overflow-x-auto flex-1 min-w-0 py-1"
-              >
-                <button
-                  type="button"
-                  onClick={() => setActiveCategory("all")}
-                  className={`px-3.5 sm:px-4 md:px-5 py-2.5 font-semibold text-xs sm:text-sm transition whitespace-nowrap flex-shrink-0 border rounded-full ${
-                    activeCategory === "all"
-                      ? "bg-brand-crimson border-brand-crimson text-white shadow-[0_10px_20px_rgba(193,18,31,0.3)]"
-                      : "bg-transparent border-white/25 text-white/85 hover:border-brand-gold hover:text-brand-gold"
-                  }`}
-                >
-                  All Menu
-                </button>
-                {menuCategories.map((category) => (
-                  <button
-                    type="button"
-                    key={category.id}
+    <div
+      className="sticky z-30 border-y border-line/10 bg-page/95 backdrop-blur-md"
+      style={{ top: "var(--site-chrome-h)" }}
+    >
+      <div className="container flex items-center gap-2">
+        <button
+          type="button"
+          onClick={() => nudge(-1)}
+          className="hidden h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-line/15 text-fg/70 transition hover:border-fg hover:text-fg md:inline-flex"
+          aria-label="Scroll categories left"
+        >
+          <Icon name="chevronLeft" className="h-4 w-4" />
+        </button>
+        <nav aria-label="Menu categories" className="min-w-0 flex-1">
+          <ul ref={scroller} className="no-scrollbar flex gap-1.5 overflow-x-auto py-3 sm:gap-2">
+            {categories.map((cat) => {
+              const active = cat.id === activeId;
+              return (
+                <li key={cat.id} className="flex-shrink-0">
+                  <a
+                    href={`#category-${cat.id}`}
+                    data-cat={cat.id}
                     onClick={(e) => {
-                      setActiveCategory(category.id);
-                      const section = document.getElementById(`category-${category.id}`);
-                      if (section) {
-                        section.scrollIntoView({ behavior: "smooth", block: "start" });
-                      }
-                      e.currentTarget.scrollIntoView({
-                        behavior: "smooth",
-                        inline: "center",
-                        block: "nearest",
-                      });
+                      e.preventDefault();
+                      onSelect(cat.id);
                     }}
-                    className={`px-3.5 sm:px-4 md:px-5 py-2.5 font-semibold text-xs sm:text-sm transition whitespace-nowrap flex-shrink-0 border rounded-full ${
-                      activeCategory === category.id
-                        ? "bg-brand-crimson border-brand-crimson text-white shadow-[0_10px_20px_rgba(193,18,31,0.3)]"
-                        : "bg-transparent border-white/25 text-white/85 hover:border-brand-gold hover:text-brand-gold"
+                    aria-current={active ? "true" : undefined}
+                    className={`inline-flex h-10 items-center whitespace-nowrap rounded-full px-4 text-[13.5px] font-medium transition ${
+                      active
+                        ? "bg-charcoal text-ivory dark:bg-ivory dark:text-charcoal"
+                        : "text-fg/70 hover:bg-fg/[0.06] hover:text-fg"
                     }`}
                   >
-                    {category.title}
-                  </button>
-                ))}
-              </div>
+                    {cat.title}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+        <button
+          type="button"
+          onClick={() => nudge(1)}
+          className="hidden h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border border-line/15 text-fg/70 transition hover:border-fg hover:text-fg md:inline-flex"
+          aria-label="Scroll categories right"
+        >
+          <Icon name="chevronRight" className="h-4 w-4" />
+        </button>
+      </div>
+    </div>
+  );
+}
 
-              <button
-                type="button"
-                onClick={() => scrollCats(1)}
-                className="hidden sm:inline-flex shrink-0 w-10 h-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white hover:bg-brand-gold/25 hover:border-brand-gold hover:text-brand-gold transition"
-                aria-label="Next categories"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+function MenuSection({ initialMenu = null, showIntro = true, headingAs = "h2" }) {
+  const { menuCategories, loading, error, reload } = useMenu(60000, initialMenu);
+  const { qtyOf, add, setQty } = useCartActions();
+  const [activeId, setActiveId] = useState(menuCategories[0]?.id || "");
+  const lockRef = useRef(0);
+  const Heading = headingAs;
+
+  // Scroll-spy: highlight the category currently under the sticky bar.
+  useEffect(() => {
+    if (!menuCategories.length) return;
+    if (!activeId) setActiveId(menuCategories[0].id);
+    const sections = menuCategories
+      .map((c) => document.getElementById(`category-${c.id}`))
+      .filter(Boolean);
+    const chrome = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--site-chrome-h"), 10) || 110;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (Date.now() < lockRef.current) return;
+        // Above the first category → reset to the first pill.
+        if (sections[0] && sections[0].getBoundingClientRect().top > chrome + 80) {
+          setActiveId(sections[0].dataset.category);
+          return;
+        }
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible[0]) setActiveId(visible[0].target.dataset.category);
+      },
+      { rootMargin: `-${chrome + 70}px 0px -55% 0px`, threshold: 0 }
+    );
+    sections.forEach((s) => io.observe(s));
+    return () => io.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [menuCategories]);
+
+  const selectCategory = useCallback((id) => {
+    const el = document.getElementById(`category-${id}`);
+    if (!el) return;
+    setActiveId(id);
+    lockRef.current = Date.now() + 900;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    history.replaceState(null, "", `#category-${id}`);
+  }, []);
+
+  const hasMenu = menuCategories.length > 0;
+
+  return (
+    <section id="menu" className="relative bg-page" aria-labelledby="menu-title" style={{ scrollMarginTop: "var(--site-chrome-h)" }}>
+      {showIntro && (
+        <div className="container pb-8 pt-16 sm:pt-20 lg:pb-10 lg:pt-24">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-2xl">
+              <p className="eyebrow">The menu</p>
+              <Heading id="menu-title" className="display-lg mt-4 text-balance">
+                Order from our kitchen
+              </Heading>
+              <p className="mt-4 text-pretty text-base leading-relaxed text-muted sm:text-lg">
+                Sushi, sashimi, rolls, don and bento, freshly prepared at Meridian Place. Prices in GBP — add dishes to
+                your basket and collect from the restaurant.
+              </p>
             </div>
+            <a href={BUSINESS.menuPdf} download="Sushi-Hanabi-Menu.pdf" className="btn-outline btn-sm self-start lg:self-auto">
+              <Icon name="download" className="h-4 w-4" />
+              Download menu (PDF)
+            </a>
           </div>
+        </div>
+      )}
+      {!showIntro && <Heading id="menu-title" className="sr-only">Sushi Hanabi menu</Heading>}
 
-          <div className="container mx-auto relative z-10">
-            <div className="space-y-12 sm:space-y-16 md:space-y-20">
-              {visibleCategories.map((category) => (
-                <div key={category.id} id={`category-${category.id}`} className="scroll-mt-36 sm:scroll-mt-40">
-                  <div className="text-center mb-6 md:mb-10">
-                    <h3 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold text-gray-800 dark:text-white mb-3">
-                      {category.title}
-                    </h3>
-                    <div className="w-16 h-0.5 bg-brand-crimson mx-auto" />
-                  </div>
-
-                  <div className="scene-3d grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
-                    {category.items.map((item) => (
-                      <TiltCard key={`${category.id}-${item.id}`} className="h-full" max={9}>
-                        <div
-                          id={`${category.id}-item-${item.id}`}
-                          className="dish-card food-card-3d group scroll-mt-36 sm:scroll-mt-40 h-full flex flex-col"
-                        >
-                          <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden bg-gray-100 dark:bg-gray-800 rounded-t-[20px]">
-                            <img
-                              src={item.image}
-                              alt={item.name}
-                              title={item.name}
-                              className="img-pop w-full h-full object-cover"
-                              loading="lazy"
-                              onError={(e) => {
-                                e.target.src =
-                                  "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=800";
-                              }}
-                            />
-                            <div className="price-badge absolute top-3 right-3 bg-red-600 text-white px-3 py-1.5 text-sm font-semibold tracking-wide rounded-full">
-                              {item.priceLabel || formatMenuPrice(item.price)}
-                            </div>
-                          </div>
-
-                          {item.images?.length > 1 && (
-                            <div className="flex gap-1.5 px-3 pt-3 overflow-x-auto">
-                              {item.images.slice(0, 5).map((src, idx) => (
-                                <img
-                                  key={`${item.id}-img-${idx}`}
-                                  src={src}
-                                  alt=""
-                                  className="w-14 h-14 object-cover rounded border border-gray-200 flex-shrink-0 bg-gray-50"
-                                  onError={(e) => {
-                                    e.target.style.display = "none";
-                                  }}
-                                />
-                              ))}
-                            </div>
-                          )}
-
-                          <div className="p-4 sm:p-5 flex flex-col flex-grow">
-                            <h4 className="font-display text-lg sm:text-xl font-semibold text-gray-800 dark:text-white mb-2 group-hover:text-red-600 transition-colors">
-                              {item.name}
-                            </h4>
-                            <p className="text-sm text-gray-500 dark:text-gray-400 mb-4 line-clamp-2 leading-relaxed flex-grow">
-                              {item.description || "Chef-prepared Japanese favourite."}
-                            </p>
-                            <button
-                              type="button"
-                              onClick={() => handleAddToCart(item, category.id)}
-                              data-cursor="order"
-                              className="relative z-10 mt-auto w-full shrink-0 min-h-[44px] bg-red-600 hover:bg-red-700 text-white px-4 py-3 rounded-lg font-semibold text-sm flex items-center justify-center gap-2 transition"
-                            >
-                              <span>Add to Cart</span>
-                              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                              </svg>
-                            </button>
-                          </div>
-                        </div>
-                      </TiltCard>
-                    ))}
-                  </div>
+      {hasMenu ? (
+        <>
+          <CategoryNav categories={menuCategories} activeId={activeId} onSelect={selectCategory} />
+          <div className="container space-y-14 pb-20 pt-10 sm:space-y-16 sm:pt-12 lg:pb-28">
+            {menuCategories.map((category, ci) => (
+              <section
+                key={category.id}
+                id={`category-${category.id}`}
+                data-category={category.id}
+                aria-labelledby={`category-title-${category.id}`}
+                style={{ scrollMarginTop: NAV_OFFSET }}
+              >
+                <div className="mb-5 flex items-baseline justify-between gap-4 border-b border-line/10 pb-3 sm:mb-7">
+                  <h3 id={`category-title-${category.id}`} className="font-display text-[1.75rem] font-medium leading-tight sm:text-[2.1rem]">
+                    {category.title}
+                  </h3>
+                  <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                    {category.items.length} {category.items.length === 1 ? "dish" : "dishes"}
+                  </span>
                 </div>
-              ))}
-            </div>
+                <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+                  {category.items.map((item, ii) => (
+                    <ProductCard
+                      key={`${category.id}-${item.id}`}
+                      item={item}
+                      categoryId={category.id}
+                      qty={qtyOf(item, category.id)}
+                      add={add}
+                      setQty={setQty}
+                      contain={category.id === "drinks"}
+                      priority={!showIntro && ci === 0 && ii < 2}
+                    />
+                  ))}
+                </div>
+              </section>
+            ))}
           </div>
         </>
-      ) : null}
+      ) : (
+        <div className="container pb-24 pt-4">
+          {loading ? (
+            <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" aria-busy="true" aria-label="Loading menu">
+              {Array.from({ length: 8 }, (_, i) => (
+                <SkeletonCard key={i} />
+              ))}
+            </div>
+          ) : (
+            <div className="mx-auto max-w-xl rounded-2xl border border-line/10 bg-surface p-8 text-center">
+              <Icon name="bowl" className="mx-auto h-10 w-10 text-vermilion" />
+              <h3 className="mt-4 font-display text-2xl">{error ? "The menu is taking a moment" : "Menu coming soon"}</h3>
+              <p className="mt-2 text-muted">
+                {error || "Please check back shortly."} You can also call us to order on{" "}
+                <a href={BUSINESS.phoneHref} className="font-semibold text-vermilion">
+                  {BUSINESS.phoneDisplay}
+                </a>
+                .
+              </p>
+              <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+                <button type="button" onClick={() => reload(false)} className="btn-primary">
+                  Try again
+                </button>
+                <a href={BUSINESS.menuPdf} download="Sushi-Hanabi-Menu.pdf" className="btn-outline">
+                  Download menu (PDF)
+                </a>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
-});
+}
 
 export default MenuSection;

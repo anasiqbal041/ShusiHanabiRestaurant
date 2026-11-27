@@ -1,37 +1,62 @@
 'use client';
-function TopBar() {
-  return (
-    <div data-topbar className="bg-[#1a1512]">
-      <div className="container mx-auto px-3 sm:px-4 py-1.5 sm:py-2">
-        <div className="flex items-center justify-between gap-3 text-[11px] sm:text-xs text-white/80">
-          <a
-            href="https://maps.google.com/?q=123+Meridian+Place+London+E14+9FF"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 min-w-0 hover:text-brand-gold transition"
-          >
-            <svg className="w-3.5 h-3.5 text-brand-gold flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-            <span className="truncate">
-              <span className="sm:hidden">Meridian Place, E14</span>
-              <span className="hidden sm:inline">123 Meridian Place, London E14 9FF</span>
-            </span>
-          </a>
+import { useEffect, useState } from "react";
+import Icon from "@/components/ui/Icon";
+import { BUSINESS, hoursForDay } from "@/lib/site";
+import { ONLINE_OFFER } from "@/lib/promo";
 
-          <div className="flex items-center gap-2.5 sm:gap-5 flex-shrink-0">
-            <a href="tel:02079877621" className="hover:text-brand-gold transition whitespace-nowrap font-medium">
-              <span className="sm:hidden">Call</span>
-              <span className="hidden sm:inline">020 7987 7621</span>
-            </a>
-            <a
-              href="mailto:sushihanabiltd@gmail.com"
-              className="hidden md:inline hover:text-brand-gold transition"
-            >
-              sushihanabiltd@gmail.com
-            </a>
-          </div>
+/** London weekday (0 = Sunday), independent of the visitor's timezone. */
+function londonDay() {
+  try {
+    const wd = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "short" }).format(new Date());
+    return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(wd);
+  } catch {
+    return new Date().getDay();
+  }
+}
+
+function TopBar() {
+  const [today, setToday] = useState(null);
+
+  useEffect(() => {
+    const h = hoursForDay(londonDay());
+    if (h) setToday(`${h.opens} – ${h.closes}`);
+  }, []);
+
+  return (
+    <div className="bg-charcoal text-ivory/80">
+      <div className="container flex h-9 items-center justify-between gap-4 text-[12px] sm:text-[13px]">
+        <a
+          href={BUSINESS.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex min-w-0 items-center gap-1.5 transition hover:text-gold"
+        >
+          <Icon name="pin" className="h-3.5 w-3.5 flex-shrink-0 text-gold" />
+          <span className="truncate">
+            <span className="sm:hidden">Meridian Place, London E14</span>
+            <span className="hidden sm:inline">123 Meridian Place, Canary Wharf, London E14 9FF</span>
+          </span>
+        </a>
+
+        <p className="hidden items-center gap-2 lg:flex">
+          {ONLINE_OFFER.active ? (
+            <span className="font-semibold text-gold">{ONLINE_OFFER.percent}% OFF online orders</span>
+          ) : (
+            <span>Order online for collection · Secure card payment</span>
+          )}
+        </p>
+
+        <div className="flex flex-shrink-0 items-center gap-4">
+          {today && (
+            <span className="hidden items-center gap-1.5 md:inline-flex">
+              <Icon name="clock" className="h-3.5 w-3.5 text-gold" />
+              Today {today}
+            </span>
+          )}
+          <a href={BUSINESS.phoneHref} className="inline-flex items-center gap-1.5 font-medium transition hover:text-gold">
+            <Icon name="phone" className="h-3.5 w-3.5 text-gold" />
+            {BUSINESS.phoneDisplay}
+          </a>
         </div>
       </div>
     </div>

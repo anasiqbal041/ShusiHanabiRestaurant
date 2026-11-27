@@ -1,34 +1,50 @@
-'use client';
+import Link from "next/link";
 import PageHero from "@/components/restaurant/PageHero";
+import Icon from "@/components/ui/Icon";
 
-function OurStory() {
+export default function OurStoryPage() {
   return (
     <>
       <PageHero
         title="Our Story"
-        crumb="Story"
-        image="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=1920&q=80"
+        eyebrow="花火 · Hanabi"
+        crumbs={[
+          { name: "About", path: "/about/" },
+          { name: "Our story", path: "/our-story/" },
+        ]}
+        lead="Hanabi means fireworks in Japanese — a burst of flavour, colour and occasion."
       />
-
-      <section className="section-paper py-12 md:py-20">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto panel-card p-6 md:p-10">
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-800 dark:text-white mb-6 md:mb-8 text-center">
-              The journey of <span className="text-brand-crimson">Sushi Hanabi</span>
-            </h2>
-            <div className="space-y-5 text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
-              <p>
-                Hanabi means fireworks in Japanese — a burst of flavour, colour and occasion. That idea sits behind our
-                kitchen in Meridian Place: precise sushi made for London guests who want something better than a rushed takeaway.
-              </p>
-              <p>
-                We began as a small family table and grew into a neighbourhood restaurant known for fresh fish, generous
-                bento and a welcome that works equally well for a weekday lunch or a Friday evening booking.
-              </p>
-              <p>
-                Today we still cook the same way: honest ingredients, careful plating, and a menu that is easy to order
-                online or enjoy in the room. Come and see us at 123 Meridian Place, London E14 9FF.
-              </p>
+      <section className="bg-surface py-20 sm:py-24">
+        <div className="container grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="overflow-hidden rounded-[28px] bg-[#EFE8DC] dark:bg-raised">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/editorial/unagi-don.webp"
+              alt="Unagi don — glazed grilled eel over rice with pickled ginger"
+              width={900}
+              height={815}
+              loading="lazy"
+              className="blend-photo aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <div className="space-y-5 text-pretty text-lg leading-relaxed text-muted">
+            <h2 className="display-md text-fg">The idea behind the kitchen</h2>
+            <p>
+              Fireworks are a moment people gather for — bright, generous and memorable. That idea sits behind our kitchen
+              at Meridian Place: precise sushi made for London guests who want something better than a rushed takeaway.
+            </p>
+            <p>
+              We cook with honest ingredients and careful plating, and keep the menu easy to enjoy — whether you dine in
+              with us or order online and collect.
+            </p>
+            <p>Come and see us at 123 Meridian Place, London E14 9FF.</p>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+              <Link href="/menu/" className="btn-primary">
+                Explore the menu <Icon name="arrowRight" className="h-4 w-4" />
+              </Link>
+              <Link href="/contact/" className="btn-outline">
+                Find us
+              </Link>
             </div>
           </div>
         </div>
@@ -36,5 +52,3 @@ function OurStory() {
     </>
   );
 }
-
-export default OurStory;

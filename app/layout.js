@@ -1,137 +1,84 @@
 import "./globals.css";
+import { Cormorant_Garamond, Outfit } from "next/font/google";
 import AppProviders from "@/components/AppProviders";
 import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
-import { buildMetadata, SITE_URL } from "@/lib/seo";
+import { buildMetadata, restaurantJsonLd, jsonLdString, SITE_URL, RESTAURANT_ID } from "@/lib/seo";
+import { API_ORIGIN } from "@/lib/menuData";
+
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Outfit({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+  display: "swap",
+});
 
 export const metadata = {
   ...buildMetadata({
-    title: "Sushi London E14 | Sushi Hanabi Canary Wharf | Order Online",
+    title: "Sushi Hanabi | Japanese Sushi Restaurant in Canary Wharf, London E14",
     description:
-      "Sushi in London E14. Fresh nigiri, sashimi, rolls and bento at Sushi Hanabi, 123 Meridian Place near Canary Wharf. Dine in, collect or order online. Call 020 7987 7621.",
+      "Beautifully crafted sushi, sashimi, rolls and bento at Sushi Hanabi, 123 Meridian Place, Canary Wharf, London E14. Dine in, collect, or order online with secure card payment.",
     path: "/",
   }),
-  keywords: [
-    "sushi",
-    "sushi london",
-    "sushi e14",
-    "sushi canary wharf",
-    "japanese restaurant london",
-    "sashimi",
-    "nigiri",
-    "bento",
-    "sushi hanabi",
-  ],
+  applicationName: "Sushi Hanabi",
   authors: [{ name: "Sushi Hanabi Ltd" }],
+  formatDetection: { telephone: true, address: true, email: true },
   icons: {
     icon: "/sushilogo.png",
     apple: "/sushilogo.png",
   },
+  manifest: "/manifest.json",
   other: {
     "google-adsense-account": ADSENSE_CLIENT_ID,
     "geo.region": "GB-LND",
-    "geo.placename": "Isle of Dogs, London",
+    "geo.placename": "Canary Wharf, London",
     "geo.position": "51.4968;-0.0156",
     ICBM: "51.4968, -0.0156",
   },
 };
 
 export const viewport = {
-  themeColor: "#1a1512",
+  themeColor: "#F5F0E8",
   colorScheme: "light dark",
+  width: "device-width",
+  initialScale: 1,
 };
 
-const jsonLd = {
+const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "Restaurant",
-      "@id": `${SITE_URL}/#restaurant`,
-      name: "Sushi Hanabi",
-      alternateName: "Sushi Hanabi London",
-      image: `${SITE_URL}/sushilogo.png`,
-      description:
-        "Japanese sushi restaurant in London E14 serving nigiri, sashimi, rolls and bento. Dine in, collection and online ordering near Canary Wharf.",
-      url: SITE_URL,
-      telephone: "+442079877621",
-      email: "sushihanabiltd@gmail.com",
-      priceRange: "££",
-      servesCuisine: ["Japanese", "Sushi"],
-      acceptsReservations: "False",
-      currenciesAccepted: "GBP",
-      paymentAccepted: "Cash, Credit Card, Stripe",
-      hasMenu: `${SITE_URL}/menu`,
-      address: {
-        "@type": "PostalAddress",
-        streetAddress: "123 Meridian Place",
-        addressLocality: "London",
-        addressRegion: "England",
-        postalCode: "E14 9FF",
-        addressCountry: "GB",
-      },
-      geo: {
-        "@type": "GeoCoordinates",
-        latitude: 51.4968,
-        longitude: -0.0156,
-      },
-      areaServed: [
-        { "@type": "Place", name: "Canary Wharf" },
-        { "@type": "Place", name: "Isle of Dogs" },
-        { "@type": "Place", name: "Poplar" },
-        { "@type": "Place", name: "London E14" },
-      ],
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday"],
-          opens: "11:00",
-          closes: "22:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Friday", "Saturday"],
-          opens: "11:00",
-          closes: "23:00",
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: "Sunday",
-          opens: "12:00",
-          closes: "21:00",
-        },
-      ],
-      sameAs: ["https://www.facebook.com/share/1FkDqTkR2m/?mibextid=wwXIfr"],
-    },
+    restaurantJsonLd(),
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       name: "Sushi Hanabi",
-      publisher: { "@id": `${SITE_URL}/#restaurant` },
+      publisher: { "@id": RESTAURANT_ID },
       inLanguage: "en-GB",
     },
   ],
 };
 
+/** Applies a saved dark-mode preference before first paint (prevents a light→dark flash). */
+const themeScript = `try{if(JSON.parse(localStorage.getItem("darkMode")||"false")){document.documentElement.classList.add("dark")}}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="preconnect" href={API_ORIGIN} crossOrigin="" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="" />
-        <link rel="preconnect" href="https://googleads.g.doubleclick.net" crossOrigin="" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="preconnect"
-          href="https://sushihanabibackend-production.up.railway.app"
-          crossOrigin=""
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@400;500;600&display=swap"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd) }}
         />
       </head>
       <body>

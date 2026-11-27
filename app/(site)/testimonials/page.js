@@ -2,10 +2,11 @@ import { buildMetadata } from "@/lib/seo";
 import TestimonialsPage from "@/components/pages/TestimonialsPage";
 
 export const metadata = buildMetadata({
-  title: "Testimonials - Customer Reviews | Sushi Hanabi London",
+  title: "Reviews | Sushi Hanabi Canary Wharf, London E14",
   description:
-    "Read customer reviews and testimonials for Sushi Hanabi restaurant in London. See what our satisfied customers say about our food, service, and dining experience.",
-  path: "/testimonials",
+    "Read and leave reviews for Sushi Hanabi, the Japanese sushi restaurant at 123 Meridian Place, Canary Wharf, London E14.",
+  path: "/testimonials/",
+  noindex: true,
 });
 
 export default function Page() {

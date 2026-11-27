@@ -1,43 +1,47 @@
 'use client';
+import { useEffect } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { clearPendingOrder } from "@/lib/pendingOrder";
+import { BUSINESS } from "@/lib/site";
+import Icon from "@/components/ui/Icon";
 
 function OrderCancel() {
   const params = useSearchParams();
   const orderId = params.get("orderId");
 
+  useEffect(() => {
+    clearPendingOrder();
+  }, []);
+
   return (
-    <>
-      <section className="section-paper pt-32 md:pt-40 pb-16 min-h-screen">
-        <div className="container mx-auto px-4 max-w-lg text-center">
-          <div className="card-3d p-8">
-            <h1 className="text-2xl font-bold text-gray-800 dark:text-white mb-2">
-              Payment Cancelled
-            </h1>
-            <p className="text-gray-600 dark:text-gray-300 mb-4">
-              Your payment was cancelled. You can try again from checkout.
-            </p>
-            {orderId && (
-              <p className="text-xs text-gray-400 mb-4">Order ref: {orderId}</p>
-            )}
-            <div className="flex gap-3 justify-center">
-              <Link
-                href="/cart"
-                className="btn-crimson px-6 py-3"
-              >
-                Back to Cart
-              </Link>
-              <Link
-                href="/menu"
-                className="border border-gray-300 px-6 py-3 rounded-full text-gray-700 dark:text-gray-200"
-              >
-                Menu
-              </Link>
-            </div>
-          </div>
+    <section className="min-h-[70vh] bg-page pt-chrome">
+      <div className="container max-w-xl py-16 text-center">
+        <span className="mx-auto inline-flex h-16 w-16 items-center justify-center rounded-full bg-vermilion/10 text-vermilion">
+          <Icon name="info" className="h-8 w-8" />
+        </span>
+        <h1 className="mt-6 display-md">Payment cancelled</h1>
+        <p className="mx-auto mt-3 max-w-md text-muted">
+          No payment was taken. Your basket is still saved — you can review it and try again whenever you&apos;re ready.
+        </p>
+        {orderId && <p className="mt-3 text-xs text-muted">Reference: #{String(orderId).slice(-6).toUpperCase()}</p>}
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/cart/" className="btn-primary">
+            Return to basket
+          </Link>
+          <Link href="/menu/" className="btn-outline">
+            Back to menu
+          </Link>
         </div>
-      </section>
-    </>
+        <p className="mt-8 text-sm text-muted">
+          Having trouble paying? Call us on{" "}
+          <a href={BUSINESS.phoneHref} className="font-semibold text-vermilion">
+            {BUSINESS.phoneDisplay}
+          </a>
+          .
+        </p>
+      </div>
+    </section>
   );
 }
 

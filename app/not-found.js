@@ -1,28 +1,31 @@
 import Link from "next/link";
 
 export const metadata = {
-  title: "404 | Page Not Found - Sushi Hanabi",
+  title: "Page not found | Sushi Hanabi",
   robots: { index: false, follow: false },
 };
 
 export default function NotFound() {
   return (
-    <section className="section-paper pt-32 md:pt-40 pb-20 min-h-[70vh] text-center px-4">
-      <p className="text-xs tracking-[0.2em] uppercase text-brand-crimson font-semibold mb-2">
-        Error 404
-      </p>
-      <h1 className="font-display text-4xl md:text-5xl font-semibold text-gray-800 dark:text-white mb-4">
-        Page not found
-      </h1>
-      <p className="text-gray-600 dark:text-gray-300 mb-8 max-w-md mx-auto">
-        The page you are looking for does not exist or has moved.
-      </p>
-      <Link
-        href="/"
-        className="inline-block bg-red-600 hover:bg-red-700 text-white px-8 py-3 rounded-lg font-semibold"
-      >
-        Back to home
-      </Link>
+    <section className="flex min-h-[70vh] items-center bg-page pt-chrome">
+      <div className="container py-20 text-center">
+        <p className="font-jp text-5xl text-vermilion/30" aria-hidden="true">
+          花火
+        </p>
+        <p className="eyebrow eyebrow-center mt-6 justify-center">Error 404</p>
+        <h1 className="display-lg mt-4">This page has gone up in smoke</h1>
+        <p className="mx-auto mt-4 max-w-md text-muted">
+          The page you&apos;re looking for doesn&apos;t exist or has moved. Our menu, however, is right where we left it.
+        </p>
+        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link href="/menu/" className="btn-primary">
+            View the menu
+          </Link>
+          <Link href="/" className="btn-outline">
+            Back to home
+          </Link>
+        </div>
+      </div>
     </section>
   );
 }

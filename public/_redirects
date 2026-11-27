@@ -1,4 +1,6 @@
-/menu-fullwidth  /menu  301
-/menu-tabs  /menu  301
-/menu-sidebar  /menu  301
-/*    /index.html   200
+/menu-fullwidth  /menu/  301
+/menu-tabs  /menu/  301
+/menu-sidebar  /menu/  301
+# Unknown URLs return the real 404 page with a 404 status (the old "/* /index.html 200"
+# SPA rule served the homepage for every bad URL, creating soft-404s for search engines).
+/*    /404.html   404

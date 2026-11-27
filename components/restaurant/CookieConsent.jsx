@@ -9,8 +9,7 @@ function CookieConsent() {
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) setVisible(true);
+      if (!localStorage.getItem(STORAGE_KEY)) setVisible(true);
     } catch {
       setVisible(true);
     }
@@ -29,38 +28,22 @@ function CookieConsent() {
   if (!visible) return null;
 
   return (
-    <div
-      className="fixed bottom-0 left-0 right-0 z-[90] p-4 md:p-5"
-      role="dialog"
-      aria-label="Cookie consent"
-    >
-      <div className="container mx-auto max-w-4xl bg-[#1a1512] text-white border border-white/15 rounded-2xl shadow-2xl p-5 md:p-6">
-        <p className="text-sm md:text-base leading-relaxed text-white/90 mb-4">
-          We use essential cookies to run this site. With your permission we also use cookies for preferences and
-          advertising (including Google). See our{" "}
-          <Link href="/cookie-policy" className="text-brand-gold underline">
+    <div className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-5" role="dialog" aria-label="Cookie consent" aria-live="polite">
+      <div className="mx-auto flex max-w-3xl flex-col gap-4 rounded-2xl border border-ivory/10 bg-charcoal p-5 text-ivory shadow-2xl sm:flex-row sm:items-center sm:p-6">
+        <p className="flex-1 text-sm leading-relaxed text-ivory/85">
+          We use essential cookies to run this site and your basket. With your permission we also use cookies for
+          advertising and measurement. See our{" "}
+          <Link href="/cookie-policy/" className="text-gold underline underline-offset-2">
             Cookie Policy
-          </Link>{" "}
-          and{" "}
-          <Link href="/privacy-policy" className="text-brand-gold underline">
-            Privacy Policy
           </Link>
           .
         </p>
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            onClick={() => save("accepted")}
-            className="bg-brand-gold text-[#1a1512] font-semibold px-5 py-2.5 rounded-lg hover:bg-yellow-400"
-          >
-            Accept cookies
+        <div className="flex flex-shrink-0 gap-2">
+          <button type="button" onClick={() => save("rejected")} className="btn-outline-light btn-sm flex-1 sm:flex-none">
+            Essential only
           </button>
-          <button
-            type="button"
-            onClick={() => save("rejected")}
-            className="border border-white/30 text-white font-semibold px-5 py-2.5 rounded-lg hover:bg-white/10"
-          >
-            Reject non-essential
+          <button type="button" onClick={() => save("accepted")} className="btn-gold btn-sm flex-1 sm:flex-none">
+            Accept all
           </button>
         </div>
       </div>

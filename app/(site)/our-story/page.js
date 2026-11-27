@@ -2,10 +2,10 @@ import { buildMetadata } from "@/lib/seo";
 import OurStoryPage from "@/components/pages/OurStoryPage";
 
 export const metadata = buildMetadata({
-  title: "Our Story - The Journey of Sushi Hanabi | London",
+  title: "Our Story | Sushi Hanabi — Japanese Restaurant, Canary Wharf",
   description:
-    "Discover the story behind Sushi Hanabi. From a small family restaurant to a beloved establishment, bringing authentic Japanese sushi to food lovers in London.",
-  path: "/our-story",
+    "Hanabi means fireworks in Japanese. Discover the idea behind Sushi Hanabi, a Japanese sushi restaurant at 123 Meridian Place, Canary Wharf, London E14.",
+  path: "/our-story/",
 });
 
 export default function Page() {

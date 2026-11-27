@@ -1,69 +1,66 @@
-'use client';
-import { useMemo } from "react";
+import Link from "next/link";
 import PageHero from "@/components/restaurant/PageHero";
-import TiltCard from "@/components/restaurant/TiltCard";
-import ScrollReveal from "@/components/motion/ScrollReveal";
-import RevealText from "@/components/motion/RevealText";
+import Icon from "@/components/ui/Icon";
 
-function Gallery() {
-  const galleryImages = useMemo(
-    () => [
-      "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1611143669185-af224c5e3252?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1617196034183-421b4917c92d?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=75&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=75&auto=format&fit=crop",
-    ],
-    []
-  );
+/** Dish photography from the Sushi Hanabi menu — each image shown once, captioned with its dish. */
+const PHOTOS = [
+  ["salmon-don", "Salmon Don", "lg"],
+  ["6-nigiri-sushi-set", "6 Nigiri Sushi Set"],
+  ["crunchi-tuna", "Crunchi Tuna"],
+  ["prawn-tempura-5-pcs", "Prawn Tempura"],
+  ["unagi-don", "Unagi Don", "lg"],
+  ["california", "California Roll"],
+  ["3-sashimi-set-9-pcs", "3 Sashimi Set"],
+  ["salmon-temaki-sake", "Salmon Temaki"],
+  ["karega-bento", "Karega Bento"],
+  ["maki-ura-platter-24-pieces", "Maki Ura Platter"],
+  ["red-dragon", "Red Dragon"],
+  ["bara-chirashi-don", "Bara Chirashi Don"],
+  ["tuna-crunch", "Tuna Crunch"],
+  ["hanabi-special-5-pcs", "Hanabi Special"],
+  ["soft-shell-crab-roll-6-pcs", "Soft Shell Crab Roll"],
+  ["ebi-panko-roll", "Ebi Panko Roll"],
+];
 
+export default function GalleryPage() {
   return (
     <>
       <PageHero
-        title="Gallery"
-        crumb="Gallery"
-        image="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80"
+        title="Food Gallery"
+        crumbs={[
+          { name: "About", path: "/about/" },
+          { name: "Gallery", path: "/gallery/" },
+        ]}
+        lead="A closer look at dishes from our menu — every one available to order online for collection."
       />
-
-      <section className="section-paper py-12 md:py-20">
-        <div className="container mx-auto px-4">
-          <RevealText
-            text="Our Gallery"
-            className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold text-gray-800 dark:text-white mb-10 md:mb-14 justify-center title-3d"
-          />
-
-          <div className="scene-3d grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
-            {galleryImages.map((image, index) => (
-              <ScrollReveal key={index} delay={(index % 4) * 60} variant="scale">
-                <TiltCard max={5}>
-                  <div className="gallery-tile dish-card bg-gray-200 dark:bg-gray-700 overflow-hidden" data-cursor-image>
-                    <img
-                      src={image}
-                      alt={`Sushi Hanabi Restaurant Gallery - Japanese Food ${index + 1} - Premium Sushi London`}
-                      title={`Sushi Hanabi Gallery - Image ${index + 1}`}
-                      className="img-pop w-full h-48 sm:h-56 md:h-64 lg:h-72 object-cover"
-                      loading="lazy"
-                      onError={(e) => {
-                        e.target.src =
-                          "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=800&q=80";
-                      }}
-                    />
-                  </div>
-                </TiltCard>
-              </ScrollReveal>
+      <section className="bg-surface py-16 sm:py-20">
+        <div className="container">
+          <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+            {PHOTOS.map(([slug, name, size]) => (
+              <li key={slug} className={size === "lg" ? "col-span-2 row-span-2" : ""}>
+                <figure className="group relative h-full overflow-hidden rounded-2xl bg-[#EFE8DC] dark:bg-raised">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`/images/menu/${slug}.webp`}
+                    alt={`${name} at Sushi Hanabi, Canary Wharf`}
+                    loading="lazy"
+                    decoding="async"
+                    className="blend-photo aspect-square h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                  <figcaption className="absolute inset-x-2 bottom-2 rounded-full bg-surface/90 px-3 py-1.5 text-center text-xs font-semibold text-fg backdrop-blur sm:inset-x-auto sm:left-3 sm:text-left">
+                    {name}
+                  </figcaption>
+                </figure>
+              </li>
             ))}
+          </ul>
+          <div className="mt-12 text-center">
+            <Link href="/menu/" className="btn-primary">
+              Order these dishes online <Icon name="arrowRight" className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
     </>
   );
 }
-
-export default Gallery;

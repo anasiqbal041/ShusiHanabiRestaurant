@@ -1,115 +1,79 @@
 'use client';
-import { useContext } from "react";
-import { toast } from "react-toastify";
-import { Store } from "@/lib/store";
-import { formatMenuPrice, useMenu } from "@/lib/useMenu";
-import TiltCard from "./TiltCard";
+import { useMemo } from "react";
+import { useMenu } from "@/lib/useMenu";
+import { formatMenuPrice } from "@/lib/menuData";
+import DishImage from "@/components/ui/DishImage";
+import Icon from "@/components/ui/Icon";
+import { QtyControl } from "./ProductCard";
+import { useCartActions } from "./useCartActions";
 
-function SpecialSection() {
-  const { dispatch } = useContext(Store);
-  const { specials, loading } = useMenu();
+/** Chef's specials flagged in the admin panel (isSpecial). Hidden when there are none. */
+export default function SpecialSection({ initialMenu = null }) {
+  const { specials, menuCategories, loading } = useMenu(60000, initialMenu);
+  const { qtyOf, add, setQty } = useCartActions();
 
-  const handleAddToCart = (dish) => {
-    dispatch({
-      type: "CART_ADD",
-      payload: {
-        name: dish.name,
-        price: dish.price,
-        image: dish.image,
-        categoryId: "special",
-        itemId: String(dish.id),
-        quantity: 1,
-      },
-    });
-    toast.success(`${dish.name} added to cart`);
-  };
+  // Use the dish's real menu category so it shares one basket line with the main menu.
+  const categoryFor = useMemo(() => {
+    const map = new Map();
+    for (const cat of menuCategories) for (const item of cat.items) map.set(String(item.id), cat.id);
+    return (id) => map.get(String(id)) || "special";
+  }, [menuCategories]);
 
-  if (!loading && specials.length === 0) {
-    return null;
-  }
+  if (loading || specials.length === 0) return null;
 
   return (
-    <section
-      id="special"
-      className="py-12 sm:py-16 md:py-24 text-white relative overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(145deg, #1a1512 0%, #3b0a0f 45%, #1a1512 100%)",
-      }}
-    >
-      <div
-        className="absolute inset-0 opacity-20 pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 20%, rgba(212,160,23,0.35), transparent 40%), radial-gradient(circle at 80% 70%, rgba(193,18,31,0.4), transparent 45%)",
-        }}
-      />
-
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="text-center mb-12 md:mb-16">
-          <p className="text-brand-gold tracking-[0.25em] uppercase text-xs font-semibold mb-3">
-            Tonight&apos;s Picks
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold mb-4">
-            Chef <span className="text-brand-gold">Special</span>
+    <section className="relative overflow-hidden bg-charcoal py-20 text-ivory sm:py-24 lg:py-28" aria-labelledby="specials-title">
+      <div className="seigaiha pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="container relative">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="eyebrow eyebrow-light eyebrow-center justify-center">Chef&apos;s specials</p>
+          <h2 id="specials-title" className="display-lg mt-4 text-balance text-ivory">
+            Signatures from our kitchen
           </h2>
-          <p className="text-white/70 text-base md:text-lg max-w-2xl mx-auto">
-            Signature rolls prepared fresh — add to cart and checkout in minutes.
-          </p>
+          <p className="mt-4 text-ivory/65 sm:text-lg">The rolls our chefs are proudest of — prepared fresh to order.</p>
         </div>
 
-        {loading ? (
-          <div className="text-center text-white/60 py-10">Loading specials...</div>
-        ) : (
-          <div className="scene-3d grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-            {specials.map((dish) => (
-              <TiltCard key={dish.id} max={10}>
-                <div
-                  id={`special-item-${dish.id}`}
-                  className="special-3d group bg-[#241c18]/90 border border-white/10 overflow-hidden scroll-mt-20 rounded-[20px] shadow-[0_24px_50px_rgba(0,0,0,0.35)]"
-                >
-                  <div className="relative h-64 md:h-72 overflow-hidden bg-black/40">
-                    <img
-                      src={dish.image}
-                      alt={dish.name}
-                      loading="lazy"
-                      className="img-pop w-full h-full object-cover"
-                      onError={(e) => {
-                        e.target.src =
-                          "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?w=800";
-                      }}
+        <div className={`mx-auto mt-12 grid gap-6 lg:mt-16 ${specials.length > 1 ? "lg:grid-cols-2" : "max-w-2xl"}`}>
+          {specials.map((dish) => {
+            const categoryId = categoryFor(dish.id);
+            const qty = qtyOf(dish, categoryId);
+            return (
+              <article
+                key={dish.id}
+                id={`special-item-${dish.id}`}
+                className="group grid overflow-hidden rounded-3xl border border-ivory/10 bg-[#1D1916] sm:grid-cols-[1.05fr_1fr]"
+              >
+                <DishImage
+                  name={dish.name}
+                  sources={dish.images}
+                  blend={false}
+                  className="aspect-[4/3] sm:aspect-auto sm:min-h-[300px]"
+                  imgClassName="group-hover:scale-[1.03]"
+                  sizes="(min-width: 1024px) 320px, 100vw"
+                />
+                <div className="flex flex-col p-6 sm:p-7">
+                  <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-gold/40 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.16em] text-gold">
+                    <Icon name="star" className="h-3 w-3" />
+                    {dish.specialBadge || "Chef's Special"}
+                  </span>
+                  <h3 className="mt-4 font-display text-3xl font-medium leading-tight">{dish.name}</h3>
+                  {dish.description && <p className="mt-3 text-sm leading-relaxed text-ivory/65">{dish.description}</p>}
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-6">
+                    <p className="text-xl font-semibold tabular-nums text-gold">{dish.priceLabel || formatMenuPrice(dish.price)}</p>
+                    <QtyControl
+                      qty={qty}
+                      name={dish.name}
+                      tone="light"
+                      onAdd={() => add(dish, categoryId)}
+                      onChange={(n) => setQty(dish, categoryId, n)}
                     />
-                    <div className="absolute top-4 left-4 bg-brand-crimson text-white px-3 py-1 text-xs font-semibold tracking-wide uppercase">
-                      {dish.specialBadge || "Chef's Special"}
-                    </div>
-                  </div>
-                  <div className="p-6">
-                    <div className="flex items-start justify-between gap-3 mb-2">
-                      <h3 className="font-display text-2xl font-semibold">{dish.name}</h3>
-                      <div className="text-brand-gold font-semibold whitespace-nowrap">
-                        {dish.priceLabel || formatMenuPrice(dish.price)}
-                      </div>
-                    </div>
-                    <p className="text-white/65 text-sm mb-5 leading-relaxed">
-                      {dish.description}
-                    </p>
-                    <button
-                      type="button"
-                    onClick={() => handleAddToCart(dish)}
-                    data-cursor="order"
-                    className="relative z-10 w-full bg-red-600 hover:bg-red-700 text-white px-6 py-3 font-semibold tracking-wide rounded-lg transition"
-                    >
-                      Add to Cart
-                    </button>
                   </div>
                 </div>
-              </TiltCard>
-            ))}
-          </div>
-        )}
+              </article>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
 }
-
-export default SpecialSection;
