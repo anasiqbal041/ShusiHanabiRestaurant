@@ -1,2 +1,2 @@
-seo
+seo cards
 "# ShusiHanabiRestaurant" 
