@@ -1,7 +1,7 @@
 import "./globals.css";
 import { Cormorant_Garamond, Outfit } from "next/font/google";
 import AppProviders from "@/components/AppProviders";
-import { ADSENSE_CLIENT_ID } from "@/lib/adsense";
+import { ADSENSE_CLIENT_ID, ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
 import { buildMetadata, restaurantJsonLd, jsonLdString, SITE_URL, RESTAURANT_ID } from "@/lib/seo";
 import { API_ORIGIN } from "@/lib/menuData";
 
@@ -76,6 +76,7 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="preconnect" href={API_ORIGIN} crossOrigin="" />
         <link rel="preconnect" href="https://pagead2.googlesyndication.com" crossOrigin="" />
+        <script async src={ADSENSE_SCRIPT_SRC} crossOrigin="anonymous" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd) }}

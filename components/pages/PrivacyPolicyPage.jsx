@@ -25,7 +25,7 @@ function PrivacyPolicy() {
         <li>Name, email, phone number and collection notes when you place an order or contact us</li>
         <li>Payment-related information processed by Stripe (we do not store full card numbers on our servers)</li>
         <li>Technical data such as IP address, browser type, device and pages visited</li>
-        <li>Cookie and similar technology data (see our <Link href="/cookie-policy" className="text-vermilion underline underline-offset-2">Cookie Policy</Link>)</li>
+        <li>Cookie and similar technology data (see our <Link href="/cookie-policy/" className="text-vermilion underline underline-offset-2">Cookie Policy</Link>)</li>
       </ul>
 
       <h2 className="font-display text-2xl font-semibold text-fg">3. How we use your data</h2>
@@ -120,7 +120,7 @@ function PrivacyPolicy() {
       <p>
         Questions about privacy:{" "}
         <a href="mailto:sushihanabiltd@gmail.com" className="text-vermilion underline underline-offset-2">sushihanabiltd@gmail.com</a>
-        {" "}or visit our <Link href="/contact" className="text-vermilion underline underline-offset-2">Contact</Link> page.
+        {" "}or visit our <Link href="/contact/" className="text-vermilion underline underline-offset-2">Contact</Link> page.
       </p>
     </LegalPage>
   );

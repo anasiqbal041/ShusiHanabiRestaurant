@@ -52,7 +52,7 @@ function CookiePolicy() {
         .
       </p>
 
-      <h2 className="font-display text-2xl font-semibold text-fg">Meta (Facebook &amp; Instagram) advertising</h2>
+      <h2 className="font-display text-2xl font-semibold text-fg">4. Meta (Facebook &amp; Instagram) advertising</h2>
       <p>
         If you choose &ldquo;Accept all&rdquo;, we may use the Meta Pixel to measure how well our Facebook and Instagram
         adverts work — for example, whether a visit from an advert led to an online order. It is not loaded if you choose
@@ -64,15 +64,15 @@ function CookiePolicy() {
         .
       </p>
 
-      <h2 className="font-display text-2xl font-semibold text-fg">4. Managing cookies</h2>
+      <h2 className="font-display text-2xl font-semibold text-fg">5. Managing cookies</h2>
       <p>
         When you first visit, you can Accept or Reject non-essential cookies via our banner. You can also clear cookies
         in your browser settings. Blocking essential cookies may affect ordering.
       </p>
 
-      <h2 className="font-display text-2xl font-semibold text-fg">5. More information</h2>
+      <h2 className="font-display text-2xl font-semibold text-fg">6. More information</h2>
       <p>
-        See our full <Link href="/privacy-policy" className="text-vermilion underline underline-offset-2">Privacy Policy</Link>. Contact:{" "}
+        See our full <Link href="/privacy-policy/" className="text-vermilion underline underline-offset-2">Privacy Policy</Link>. Contact:{" "}
         <a href="mailto:sushihanabiltd@gmail.com" className="text-vermilion underline underline-offset-2">sushihanabiltd@gmail.com</a>.
       </p>
     </LegalPage>

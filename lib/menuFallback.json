@@ -1,0 +1,1118 @@
+{
+  "success": true,
+  "categories": [
+    {
+      "id": "starters",
+      "_id": "6a6737400f1e2595d9038e36",
+      "title": "Starters Items",
+      "sortOrder": 0,
+      "items": [
+        {
+          "id": "6a6737410f1e2595d9038e37",
+          "_id": "6a6737410f1e2595d9038e37",
+          "name": "Edamame",
+          "description": "Lightly salted young soybean pods.",
+          "price": 4.99,
+          "priceLabel": "£4.99",
+          "image": "/uploads/1786537516359-563808078.jpg",
+          "images": [
+            "/uploads/1786537516359-563808078.jpg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a6737410f1e2595d9038e38",
+          "_id": "6a6737410f1e2595d9038e38",
+          "name": "Curry",
+          "description": "Japanese curry with potatoes and carrots.",
+          "price": 3.99,
+          "priceLabel": "£3.99",
+          "image": "/uploads/1786537580310-741964238.jpg",
+          "images": [
+            "/uploads/1786537580310-741964238.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a6737410f1e2595d9038e39",
+          "_id": "6a6737410f1e2595d9038e39",
+          "name": "Miso Soup",
+          "description": "Classic miso soup with soft tofu and wakame seaweed.",
+          "price": 3.99,
+          "priceLabel": "£3.99",
+          "image": "/uploads/1786537638513-730807613.jpg",
+          "images": [
+            "/uploads/1786537638513-730807613.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a6737410f1e2595d9038e3a",
+          "_id": "6a6737410f1e2595d9038e3a",
+          "name": "Vegetable Gyoza",
+          "description": "Crispy, deep fried vegetable dumplings.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1786537684433-848574504.jpg",
+          "images": [
+            "/uploads/1786537684433-848574504.jpg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a6737410f1e2595d9038e3b",
+          "_id": "6a6737410f1e2595d9038e3b",
+          "name": "Prawn Tempura (5 Pcs)",
+          "description": "Battered and deep fried prawns served with sea salt sauce.",
+          "price": 10.5,
+          "priceLabel": "£10.50",
+          "image": "/uploads/1791035357019-707856358.jpeg",
+          "images": [
+            "/uploads/1791035357019-707856358.jpeg"
+          ],
+          "sortOrder": 4,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a6737410f1e2595d9038e3c",
+          "_id": "6a6737410f1e2595d9038e3c",
+          "name": "Shrimp Gyoza",
+          "description": "Crispy gyoza pieces filled with shrimp and vegetable.",
+          "price": 6.99,
+          "priceLabel": "£6.99",
+          "image": "/images/vegetable gyoza.jpeg",
+          "images": [
+            "/images/vegetable gyoza.jpeg"
+          ],
+          "sortOrder": 5,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a7c71c5f8afc2ffeb84d846",
+          "_id": "6a7c71c5f8afc2ffeb84d846",
+          "name": "Chicken Karaage",
+          "description": "7 pieces, Fresh Japanese-style fried boneless thigh chicken.",
+          "price": 8.99,
+          "priceLabel": "£8.99",
+          "image": "",
+          "images": [],
+          "sortOrder": 6,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a8c6184f8afc2ffeb84d84a",
+          "_id": "6a8c6184f8afc2ffeb84d84a",
+          "name": "Takoyaki ( 0ctopus balls)",
+          "description": "Crispy Octopus balls served with sauce",
+          "price": 8.99,
+          "priceLabel": "£8.99",
+          "image": "/uploads/1787584894438-174603143.jpeg",
+          "images": [
+            "/uploads/1787584894438-174603143.jpeg"
+          ],
+          "sortOrder": 7,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        },
+        {
+          "id": "6a8c621af8afc2ffeb84d84b",
+          "_id": "6a8c621af8afc2ffeb84d84b",
+          "name": "Vegetable Spring Rolls",
+          "description": "Crispy spring rolls filled with vegetables and served with sauce",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1787585045323-487215870.jpg",
+          "images": [
+            "/uploads/1787585045323-487215870.jpg"
+          ],
+          "sortOrder": 8,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737400f1e2595d9038e36"
+        }
+      ]
+    },
+    {
+      "id": "chef-specials",
+      "_id": "6a679d6b5c4ecf8ce104e5b7",
+      "title": "Chef Specials",
+      "sortOrder": 0,
+      "items": [
+        {
+          "id": "6a679d6b5c4ecf8ce104e5b9",
+          "_id": "6a679d6b5c4ecf8ce104e5b9",
+          "name": "Red Dragon",
+          "description": "Spicy tuna and eel roll topped with avocado and special sauce",
+          "price": 11.5,
+          "priceLabel": "£11.50",
+          "image": "/uploads/1791035222326-802358581.jpeg",
+          "images": [
+            "/uploads/1791035222326-802358581.jpeg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": true,
+          "specialBadge": "Weekend Special",
+          "categoryId": "6a679d6b5c4ecf8ce104e5b7"
+        },
+        {
+          "id": "6a679d6c5c4ecf8ce104e5ba",
+          "_id": "6a679d6c5c4ecf8ce104e5ba",
+          "name": "Ebi Panko Roll",
+          "description": "Fried Ebi prawn wrapped in nori,rolled in rice and topped with avocado.tobiko,spring onion,mayo and sweet-salty unahi sauce.",
+          "price": 12.99,
+          "priceLabel": "£12.99",
+          "image": "/uploads/1786539159067-642573417.jpg",
+          "images": [
+            "/uploads/1786539159067-642573417.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": true,
+          "specialBadge": "Premium Choice",
+          "categoryId": "6a679d6b5c4ecf8ce104e5b7"
+        },
+        {
+          "id": "6a8c62fff8afc2ffeb84d84c",
+          "_id": "6a8c62fff8afc2ffeb84d84c",
+          "name": "Jumbo Roll",
+          "description": "Fried Prawn and avocado wrapped in nori seaweed,rolled in rice and toped with fresh salmon,unagi sauce and mayo.",
+          "price": 11.99,
+          "priceLabel": "£11.99",
+          "image": "",
+          "images": [],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a679d6b5c4ecf8ce104e5b7"
+        }
+      ]
+    },
+    {
+      "id": "bento",
+      "_id": "6a6737420f1e2595d9038e3d",
+      "title": "Bento Boxes",
+      "sortOrder": 1,
+      "items": [
+        {
+          "id": "6a6737460f1e2595d9038e3e",
+          "_id": "6a6737460f1e2595d9038e3e",
+          "name": "Karega Bento",
+          "description": "Japanese style deep fried chicken serve with miso soup, pickle, rice and salad.",
+          "price": 11.99,
+          "priceLabel": "£11.99",
+          "image": "/uploads/1791034138282-541113045.jpeg",
+          "images": [
+            "/uploads/1791034138282-541113045.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737420f1e2595d9038e3d"
+        },
+        {
+          "id": "6a6737460f1e2595d9038e3f",
+          "_id": "6a6737460f1e2595d9038e3f",
+          "name": "chicken kastu Bento",
+          "description": "Japanese style deep fried chicken serve with Japanese traditional curry on top of sticky rice.",
+          "price": 9.9,
+          "priceLabel": "£9.90",
+          "image": "/uploads/1791034252108-1724558.jpeg",
+          "images": [
+            "/uploads/1791034252108-1724558.jpeg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737420f1e2595d9038e3d"
+        },
+        {
+          "id": "6a6737460f1e2595d9038e40",
+          "_id": "6a6737460f1e2595d9038e40",
+          "name": "Prawn Katsu-Curry",
+          "description": "Japanese style deep fried prawn serve with Japanese traditional curry on top of sticky rice.",
+          "price": 11.99,
+          "priceLabel": "£11.99",
+          "image": "/uploads/1786537811959-855160443.jpg",
+          "images": [
+            "/uploads/1786537811959-855160443.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737420f1e2595d9038e3d"
+        }
+      ]
+    },
+    {
+      "id": "uramaki",
+      "_id": "6a6737470f1e2595d9038e41",
+      "title": "Uramaki Rolls (8 pieces)",
+      "sortOrder": 2,
+      "items": [
+        {
+          "id": "6a6737480f1e2595d9038e42",
+          "_id": "6a6737480f1e2595d9038e42",
+          "name": "California",
+          "description": "Classic roll filled with crab stick, cucumber, and ripe avocado, wrapped in sushi rice and topped with creamy mayo, flying fish roe, and toasted sesame seeds.",
+          "price": 9.5,
+          "priceLabel": "£9.50",
+          "image": "/uploads/1791034426654-654802701.jpeg",
+          "images": [
+            "/uploads/1791034426654-654802701.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737470f1e2595d9038e41"
+        },
+        {
+          "id": "6a6737480f1e2595d9038e43",
+          "_id": "6a6737480f1e2595d9038e43",
+          "name": "Crunchi Tuna",
+          "description": "Cucumber, avocado, kanpyo, takuan, green salad wrapped in sushi rice topped with tuna, salmon, Japanese shiso leaf, flying fish roe.",
+          "price": 13.5,
+          "priceLabel": "£13.50",
+          "image": "/uploads/1791034498087-848022282.jpeg",
+          "images": [
+            "/uploads/1791034498087-848022282.jpeg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737470f1e2595d9038e41"
+        },
+        {
+          "id": "6a6737480f1e2595d9038e44",
+          "_id": "6a6737480f1e2595d9038e44",
+          "name": "Salmon Avocado",
+          "description": "Fresh Scottish salmon and creamy ripe avocado rolled in sushi rice, topped with toasted sesame seeds.",
+          "price": 11.5,
+          "priceLabel": "£11.50",
+          "image": "/uploads/1791034552172-11205731.jpeg",
+          "images": [
+            "/uploads/1791034552172-11205731.jpeg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737470f1e2595d9038e41"
+        },
+        {
+          "id": "6a6737480f1e2595d9038e45",
+          "_id": "6a6737480f1e2595d9038e45",
+          "name": "Prawn Tempura Roll",
+          "description": "Fresh yellowfin tuna wrapped in sushi rice, topped with homemade chili sauce, spring onion, spicy mayo, and shichimi pepper.",
+          "price": 11.99,
+          "priceLabel": "£11.99",
+          "image": "/uploads/1791034711151-534725943.jpeg",
+          "images": [
+            "/uploads/1791034711151-534725943.jpeg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737470f1e2595d9038e41"
+        },
+        {
+          "id": "6a6737480f1e2595d9038e46",
+          "_id": "6a6737480f1e2595d9038e46",
+          "name": "Green Veg Roll",
+          "description": "Cucumber, avocado, kanpyo, takuan, green salad coated with sesame seeds.",
+          "price": 8.99,
+          "priceLabel": "£8.99",
+          "image": "/uploads/1786538034331-191948550.jpg",
+          "images": [
+            "/uploads/1786538034331-191948550.jpg"
+          ],
+          "sortOrder": 4,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737470f1e2595d9038e41"
+        }
+      ]
+    },
+    {
+      "id": "crunch-uramaki",
+      "_id": "6a6737490f1e2595d9038e47",
+      "title": "Crunch Uramaki",
+      "sortOrder": 3,
+      "items": [
+        {
+          "id": "6a6737490f1e2595d9038e48",
+          "_id": "6a6737490f1e2595d9038e48",
+          "name": "Tuna Crunch",
+          "description": "fresh yellofin tuna, avocado,rice in nori,topped with caremelised onion,spicy mayo,sweet-salty unagi sauce.",
+          "price": 11.5,
+          "priceLabel": "£11.50",
+          "image": "/uploads/1786538433520-419895339.jpeg",
+          "images": [
+            "/uploads/1786538433520-419895339.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e47"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e49",
+          "_id": "6a6737490f1e2595d9038e49",
+          "name": "Salmon Crunch",
+          "description": "fresh salmon,avocado,rice in nori,topped with caremelised onion,spicy mayo,sweet-salty unagi sauce",
+          "price": 11.5,
+          "priceLabel": "£11.50",
+          "image": "/uploads/1787581177031-777721544.jpeg",
+          "images": [
+            "/uploads/1787581177031-777721544.jpeg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e47"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e4a",
+          "_id": "6a6737490f1e2595d9038e4a",
+          "name": "Spice Salmon Crunch",
+          "description": "spicy cooked salmon,avocado,rice in nori,topped with caremelised onion,spicy mayo,sweet-salty unagi sauce",
+          "price": 11.5,
+          "priceLabel": "£11.50",
+          "image": "/uploads/1787581286436-771422850.jpeg",
+          "images": [
+            "/uploads/1787581286436-771422850.jpeg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e47"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e4b",
+          "_id": "6a6737490f1e2595d9038e4b",
+          "name": "Prawn Crispy Crunch",
+          "description": "fried Prawn,rice in nori,topped with caremelised onion,spicy mayo,sweet-salty unagi sauce",
+          "price": 11.99,
+          "priceLabel": "£11.99",
+          "image": "/uploads/1787581418554-435839943.jpeg",
+          "images": [
+            "/uploads/1787581418554-435839943.jpeg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e47"
+        }
+      ]
+    },
+    {
+      "id": "maki-hosomaki",
+      "_id": "6a6737490f1e2595d9038e4c",
+      "title": "Maki / Hosomaki Rolls",
+      "sortOrder": 4,
+      "items": [
+        {
+          "id": "6a6737490f1e2595d9038e4d",
+          "_id": "6a6737490f1e2595d9038e4d",
+          "name": "Salmon Maki",
+          "description": "Sliced salmon & rice wrapped in nori. Served with ginger & wasabi.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1787581462381-620463396.jpg",
+          "images": [
+            "/uploads/1787581462381-620463396.jpg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e4e",
+          "_id": "6a6737490f1e2595d9038e4e",
+          "name": "Eel Maki",
+          "description": "Nori-wrapped eel maki with sushi rice, drizzled with unagi sauce and sesame seeds.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1787585318347-958952266.jpg",
+          "images": [
+            "/uploads/1787585318347-958952266.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e4f",
+          "_id": "6a6737490f1e2595d9038e4f",
+          "name": "Avocado Maki",
+          "description": "Avocado-filled hosomaki rolled with sushi rice and nori seaweed.",
+          "price": 5.5,
+          "priceLabel": "£5.50",
+          "image": "/uploads/1787581511290-120620839.jpg",
+          "images": [
+            "/uploads/1787581511290-120620839.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e50",
+          "_id": "6a6737490f1e2595d9038e50",
+          "name": "Salmon Avocado Maki",
+          "description": "Salmon and avocado wrapped in nori seaweed and rolled in sushi rice.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/images/salmon maki.jpeg",
+          "images": [
+            "/images/salmon maki.jpeg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e51",
+          "_id": "6a6737490f1e2595d9038e51",
+          "name": "Tuna Maki",
+          "description": "Sliced tuna & rice wrapped in nori. Served with ginger & wasabi.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/images/tuna nigiri akami.jpeg",
+          "images": [
+            "/images/tuna nigiri akami.jpeg"
+          ],
+          "sortOrder": 4,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e52",
+          "_id": "6a6737490f1e2595d9038e52",
+          "name": "Tuna and Cucumber Maki",
+          "description": "Tuna and cucumber rolled with rice in nori seaweed.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/images/tuna nigiri akami.jpeg",
+          "images": [
+            "/images/tuna nigiri akami.jpeg"
+          ],
+          "sortOrder": 5,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        },
+        {
+          "id": "6a6737490f1e2595d9038e53",
+          "_id": "6a6737490f1e2595d9038e53",
+          "name": "Cucumber Maki",
+          "description": "Cucumber & sushi rice wrapped in nori.",
+          "price": 5.5,
+          "priceLabel": "£5.50",
+          "image": "/images/avocado Maki.jpeg",
+          "images": [
+            "/images/avocado Maki.jpeg"
+          ],
+          "sortOrder": 6,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a6737490f1e2595d9038e4c"
+        }
+      ]
+    },
+    {
+      "id": "nigiri",
+      "_id": "6a67374a0f1e2595d9038e54",
+      "title": "Nigiri (2 Pcs)",
+      "sortOrder": 5,
+      "items": [
+        {
+          "id": "6a67374a0f1e2595d9038e55",
+          "_id": "6a67374a0f1e2595d9038e55",
+          "name": "Salmon Nigiri (Sake)",
+          "description": "Sliced salmon on seasoned sushi rice. 2 pcs.",
+          "price": 4.99,
+          "priceLabel": "£4.99",
+          "image": "/uploads/1787581640508-846597713.jpg",
+          "images": [
+            "/uploads/1787581640508-846597713.jpg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e54"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e56",
+          "_id": "6a67374a0f1e2595d9038e56",
+          "name": "Tuna Nigiri (Akami)",
+          "description": "Two pieces of akami tuna nigiri: lean tuna over sushi rice.",
+          "price": 5.5,
+          "priceLabel": "£5.50",
+          "image": "/uploads/1787581667906-241785524.jpg",
+          "images": [
+            "/uploads/1787581667906-241785524.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e54"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e57",
+          "_id": "6a67374a0f1e2595d9038e57",
+          "name": "Sushi Prawn Nigiri",
+          "description": "Two pieces of nigiri with tail-on prawn over seasoned sushi rice.",
+          "price": 5.5,
+          "priceLabel": "£5.50",
+          "image": "/uploads/1787581710127-943417320.jpg",
+          "images": [
+            "/uploads/1787581710127-943417320.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e54"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e58",
+          "_id": "6a67374a0f1e2595d9038e58",
+          "name": "Scallop Nigiri (Hotate)",
+          "description": "2 pieces of hotate scallop on seasoned sushi rice.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1787581727136-955663469.jpg",
+          "images": [
+            "/uploads/1787581727136-955663469.jpg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e54"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e59",
+          "_id": "6a67374a0f1e2595d9038e59",
+          "name": "Grilled Eel Nigiri (Unagi)",
+          "description": "Two pieces of grilled eel nigiri, glazed with eel sauce and bound with nori over seasoned sushi rice.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1787581747680-458638005.jpg",
+          "images": [
+            "/uploads/1787581747680-458638005.jpg"
+          ],
+          "sortOrder": 4,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e54"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e5a",
+          "_id": "6a67374a0f1e2595d9038e5a",
+          "name": "Sweet Shrimp Nigiri (Ama Ebi)",
+          "description": "Sweet shrimp (ama ebi) on sushi rice, 2 pieces.",
+          "price": 5.5,
+          "priceLabel": "£5.50",
+          "image": "/uploads/1787581778519-863001628.jpg",
+          "images": [
+            "/uploads/1787581778519-863001628.jpg"
+          ],
+          "sortOrder": 5,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e54"
+        }
+      ]
+    },
+    {
+      "id": "sashimi",
+      "_id": "6a67374a0f1e2595d9038e5b",
+      "title": "Sashimi (3 Pcs)",
+      "sortOrder": 6,
+      "items": [
+        {
+          "id": "6a67374a0f1e2595d9038e5c",
+          "_id": "6a67374a0f1e2595d9038e5c",
+          "name": "Salmon Sashimi (Sake)",
+          "description": "3 pcs thinly sliced salmon sashimi (sake).",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1791035477967-845117882.jpeg",
+          "images": [
+            "/uploads/1791035477967-845117882.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e5b"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e5d",
+          "_id": "6a67374a0f1e2595d9038e5d",
+          "name": "Grilled Eel Sashimi (Unagi)",
+          "description": "Grilled unagi sashimi, 3 pieces, garnished with sesame seeds and shiso.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1786540572208-146239249.jpg",
+          "images": [
+            "/uploads/1786540572208-146239249.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e5b"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e5e",
+          "_id": "6a67374a0f1e2595d9038e5e",
+          "name": "Tuna Sashimi (Akami)",
+          "description": "3 pieces of lean tuna sashimi (akami), garnished with shiso leaf.",
+          "price": 6.5,
+          "priceLabel": "£6.50",
+          "image": "/uploads/1786540590157-635835496.jpg",
+          "images": [
+            "/uploads/1786540590157-635835496.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e5b"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e5f",
+          "_id": "6a67374a0f1e2595d9038e5f",
+          "name": "Scallop Sashimi (Hotate)",
+          "description": "3 pieces of hotate (scallop) sashimi, thinly sliced.",
+          "price": 6.5,
+          "priceLabel": "£6.50",
+          "image": "/uploads/1786540612099-956262761.jpg",
+          "images": [
+            "/uploads/1786540612099-956262761.jpg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e5b"
+        },
+        {
+          "id": "6a67374a0f1e2595d9038e60",
+          "_id": "6a67374a0f1e2595d9038e60",
+          "name": "3 Sashimi Set (9 Pcs)",
+          "description": "Assorted sashimi: 3 pcs each of salmon, tuna and white fish (9 pcs).",
+          "price": 16.5,
+          "priceLabel": "£16.50",
+          "image": "/uploads/1786540800974-897585569.jpg",
+          "images": [
+            "/uploads/1786540800974-897585569.jpg"
+          ],
+          "sortOrder": 4,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e5b"
+        },
+        {
+          "id": "6a7c7286f8afc2ffeb84d847",
+          "_id": "6a7c7286f8afc2ffeb84d847",
+          "name": "Yellow tail Sashimi (Hamachi,Hiramaca)",
+          "description": "3 pieces fresh yellow tail.",
+          "price": 6.5,
+          "priceLabel": "£6.50",
+          "image": "/uploads/1786540777057-415184645.jpg",
+          "images": [
+            "/uploads/1786540777057-415184645.jpg"
+          ],
+          "sortOrder": 5,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374a0f1e2595d9038e5b"
+        }
+      ]
+    },
+    {
+      "id": "temaki",
+      "_id": "6a67374b0f1e2595d9038e61",
+      "title": "Temaki",
+      "sortOrder": 7,
+      "items": [
+        {
+          "id": "6a67374b0f1e2595d9038e62",
+          "_id": "6a67374b0f1e2595d9038e62",
+          "name": "Salmon Temaki (Sake)",
+          "description": "Sliced salmon & rice wrapped in nori. Served with ginger & wasabi.",
+          "price": 4.99,
+          "priceLabel": "£4.99",
+          "image": "/uploads/1791035133092-975255826.jpeg",
+          "images": [
+            "/uploads/1791035133092-975255826.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374b0f1e2595d9038e61"
+        },
+        {
+          "id": "6a67374b0f1e2595d9038e63",
+          "_id": "6a67374b0f1e2595d9038e63",
+          "name": "Grilled Eel Temaki (Unagi)",
+          "description": "Grilled eel with sushi rice wrapped in crisp nori, finished with eel sauce. Served with ginger & wasabi.",
+          "price": 5.99,
+          "priceLabel": "£5.99",
+          "image": "/uploads/1786540853325-599637973.jpg",
+          "images": [
+            "/uploads/1786540853325-599637973.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374b0f1e2595d9038e61"
+        },
+        {
+          "id": "6a67374b0f1e2595d9038e64",
+          "_id": "6a67374b0f1e2595d9038e64",
+          "name": "Tuna Temaki (Akami)",
+          "description": "Nori hand roll with sushi rice and tuna (akami). Served with ginger & wasabi.",
+          "price": 5.5,
+          "priceLabel": "£5.50",
+          "image": "/uploads/1786540876272-490086495.jpg",
+          "images": [
+            "/uploads/1786540876272-490086495.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374b0f1e2595d9038e61"
+        }
+      ]
+    },
+    {
+      "id": "don",
+      "_id": "6a67374c0f1e2595d9038e65",
+      "title": "Don",
+      "sortOrder": 8,
+      "items": [
+        {
+          "id": "6a67374c0f1e2595d9038e66",
+          "_id": "6a67374c0f1e2595d9038e66",
+          "name": "Salmon Don",
+          "description": "Salmon, fresh, raw Atlantic Scottish salmon, delicately placed over seasoned sushi rice, accompanied by chopped cucumber, takuan, flying fish roe, shiso leaf, ginger, wasabi.",
+          "price": 14.5,
+          "priceLabel": "£14.50",
+          "image": "/uploads/1791034941908-510169033.jpeg",
+          "images": [
+            "/uploads/1791034941908-510169033.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374c0f1e2595d9038e65"
+        },
+        {
+          "id": "6a67374c0f1e2595d9038e67",
+          "_id": "6a67374c0f1e2595d9038e67",
+          "name": "Bara Chirashi Don",
+          "description": "Sushi rice bowl topped with mixed diced fish, cucumber and takuan flying fish roe, shiso leaf, ginger, wasabi.",
+          "price": 15.99,
+          "priceLabel": "£15.99",
+          "image": "/uploads/1786538769362-946648402.jpg",
+          "images": [
+            "/uploads/1786538769362-946648402.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374c0f1e2595d9038e65"
+        },
+        {
+          "id": "6a67374c0f1e2595d9038e68",
+          "_id": "6a67374c0f1e2595d9038e68",
+          "name": "Unagi Don",
+          "description": "A flavorful grilled eel fillet, glazed with rich, sweet eel sauce and served over a bed of rice, accompanied by pickled ginger.",
+          "price": 14.5,
+          "priceLabel": "£14.50",
+          "image": "/uploads/1791034963344-659614162.jpeg",
+          "images": [
+            "/uploads/1791034963344-659614162.jpeg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374c0f1e2595d9038e65"
+        }
+      ]
+    },
+    {
+      "id": "futo-maki",
+      "_id": "6a67374c0f1e2595d9038e69",
+      "title": "Futo Maki Large Rolls",
+      "sortOrder": 9,
+      "items": [
+        {
+          "id": "6a67374d0f1e2595d9038e6a",
+          "_id": "6a67374d0f1e2595d9038e6a",
+          "name": "Soft Shell Crab Roll (6 Pcs)",
+          "description": "Crispy tempura soft shell crab wrapped in sushi rice with fresh cucumber, ripe avocado, and pickled radish, topped with spicy mayo, unagi sauce, tobiko and spring onion.",
+          "price": 12.5,
+          "priceLabel": "£12.50",
+          "image": "/uploads/1786538854301-999272960.jpg",
+          "images": [
+            "/uploads/1786538854301-999272960.jpg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374c0f1e2595d9038e69"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e6b",
+          "_id": "6a67374d0f1e2595d9038e6b",
+          "name": "Hanabi Special (5 Pcs)",
+          "description": "Avocado, takuan, cucumber, kanpyo, unagi, prawn and crab sticks served with spicy mayo, unagi sauce, tobiko and spring onion.",
+          "price": 15.5,
+          "priceLabel": "£15.50",
+          "image": "/uploads/1786538872602-667477190.jpg",
+          "images": [
+            "/uploads/1786538872602-667477190.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374c0f1e2595d9038e69"
+        }
+      ]
+    },
+    {
+      "id": "set-menu",
+      "_id": "6a67374d0f1e2595d9038e6c",
+      "title": "Set Menu",
+      "sortOrder": 10,
+      "items": [
+        {
+          "id": "6a67374d0f1e2595d9038e6d",
+          "_id": "6a67374d0f1e2595d9038e6d",
+          "name": "Salmon Set",
+          "description": "Salmon nigiri 6 pieces and salmon Maki 4 pieces.",
+          "price": 12,
+          "priceLabel": "£12.00",
+          "image": "/uploads/1786540916111-59564939.jpg",
+          "images": [
+            "/uploads/1786540916111-59564939.jpg",
+            "/uploads/1786540974370-741888024.jpeg"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e6c"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e6e",
+          "_id": "6a67374d0f1e2595d9038e6e",
+          "name": "Salmon Tuna Set",
+          "description": "(3 Pcs) salmon nigiri (3 Pcs) tuna nigiri and (4 pcs) Maki.",
+          "price": 12.5,
+          "priceLabel": "£12.50",
+          "image": "/uploads/1786541001646-536134748.jpg",
+          "images": [
+            "/uploads/1786541001646-536134748.jpg",
+            "/uploads/1786541030392-42820483.jpeg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e6c"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e6f",
+          "_id": "6a67374d0f1e2595d9038e6f",
+          "name": "6 Nigiri Sushi Set",
+          "description": "6 nigiri sushi set includes salmon, tuna, heramasa, sushi prawn, grilled eel salmon roe or scallop served with sushi ginger and wasabi.",
+          "price": 15.5,
+          "priceLabel": "£15.50",
+          "image": "/uploads/1786538900262-25730410.jpg",
+          "images": [
+            "/uploads/1786538900262-25730410.jpg",
+            "/uploads/1786538921925-127826756.jpg"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e6c"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e70",
+          "_id": "6a67374d0f1e2595d9038e70",
+          "name": "Maki Ura Platter 24 Pieces",
+          "description": "Salmon avocado, uramaki 8 pieces, jumbo roll 8 pieces and prawn tempura roll 8 pieces.",
+          "price": 31.99,
+          "priceLabel": "£31.99",
+          "image": "/uploads/1787581815425-629490380.jpg",
+          "images": [
+            "/uploads/1787581815425-629490380.jpg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e6c"
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "_id": "6a67374d0f1e2595d9038e71",
+      "title": "Drinks",
+      "sortOrder": 11,
+      "items": [
+        {
+          "id": "6a67374d0f1e2595d9038e72",
+          "_id": "6a67374d0f1e2595d9038e72",
+          "name": "Diet Coke",
+          "description": "Refreshing and crisp, perfect for a light, bubbly beverage choice.",
+          "price": 1.99,
+          "priceLabel": "£1.99",
+          "image": "/uploads/1787587649172-730603347.webp",
+          "images": [
+            "/uploads/1787587649172-730603347.webp"
+          ],
+          "sortOrder": 0,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e71"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e73",
+          "_id": "6a67374d0f1e2595d9038e73",
+          "name": "Sprite",
+          "description": "",
+          "price": 1.99,
+          "priceLabel": "£1.99",
+          "image": "/uploads/1787587664512-774470587.jpg",
+          "images": [
+            "/uploads/1787587664512-774470587.jpg"
+          ],
+          "sortOrder": 1,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e71"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e74",
+          "_id": "6a67374d0f1e2595d9038e74",
+          "name": "spring water",
+          "description": "",
+          "price": 1.99,
+          "priceLabel": "£1.99",
+          "image": "/uploads/1787587732557-559406303.webp",
+          "images": [
+            "/uploads/1787587732557-559406303.webp"
+          ],
+          "sortOrder": 2,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e71"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e75",
+          "_id": "6a67374d0f1e2595d9038e75",
+          "name": "Coca Cola",
+          "description": "Refreshing and classic soft drink, perfect for pairing with your favorite sushi dishes.",
+          "price": 1.99,
+          "priceLabel": "£1.99",
+          "image": "/uploads/1786541094568-901656794.jpg",
+          "images": [
+            "/uploads/1786541094568-901656794.jpg"
+          ],
+          "sortOrder": 3,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e71"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e76",
+          "_id": "6a67374d0f1e2595d9038e76",
+          "name": "Coca Cola zero suger",
+          "description": "",
+          "price": 1.99,
+          "priceLabel": "£1.99",
+          "image": "/uploads/1787587681561-360092536.jpg",
+          "images": [
+            "/uploads/1787587681561-360092536.jpg"
+          ],
+          "sortOrder": 4,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e71"
+        },
+        {
+          "id": "6a67374d0f1e2595d9038e77",
+          "_id": "6a67374d0f1e2595d9038e77",
+          "name": "Vita Coco water",
+          "description": "",
+          "price": 2.5,
+          "priceLabel": "£2.50",
+          "image": "/uploads/1787587701147-106627268.jpg",
+          "images": [
+            "/uploads/1787587701147-106627268.jpg"
+          ],
+          "sortOrder": 5,
+          "isSpecial": false,
+          "specialBadge": "Chef's Special",
+          "categoryId": "6a67374d0f1e2595d9038e71"
+        }
+      ]
+    }
+  ],
+  "specials": [
+    {
+      "id": "6a679d6b5c4ecf8ce104e5b9",
+      "_id": "6a679d6b5c4ecf8ce104e5b9",
+      "name": "Red Dragon",
+      "description": "Spicy tuna and eel roll topped with avocado and special sauce",
+      "price": 11.5,
+      "priceLabel": "£11.50",
+      "image": "/uploads/1791035222326-802358581.jpeg",
+      "images": [
+        "/uploads/1791035222326-802358581.jpeg"
+      ],
+      "sortOrder": 1,
+      "isSpecial": true,
+      "specialBadge": "Weekend Special",
+      "categoryId": "6a679d6b5c4ecf8ce104e5b7"
+    },
+    {
+      "id": "6a679d6c5c4ecf8ce104e5ba",
+      "_id": "6a679d6c5c4ecf8ce104e5ba",
+      "name": "Ebi Panko Roll",
+      "description": "Fried Ebi prawn wrapped in nori,rolled in rice and topped with avocado.tobiko,spring onion,mayo and sweet-salty unahi sauce.",
+      "price": 12.99,
+      "priceLabel": "£12.99",
+      "image": "/uploads/1786539159067-642573417.jpg",
+      "images": [
+        "/uploads/1786539159067-642573417.jpg"
+      ],
+      "sortOrder": 2,
+      "isSpecial": true,
+      "specialBadge": "Premium Choice",
+      "categoryId": "6a679d6b5c4ecf8ce104e5b7"
+    }
+  ]
+}

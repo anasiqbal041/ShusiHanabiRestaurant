@@ -1,18 +1,4 @@
-import Script from "next/script";
-import { ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
-
-/** Public marketing pages: AdSense script in initial HTML for Google verification (not on cart/checkout). */
+/** Public marketing pages layout. AdSense script is loaded once in the global <head> (app/layout.js). */
 export default function SiteLayout({ children }) {
-  return (
-    <>
-      <Script
-        id="google-adsense"
-        strategy="beforeInteractive"
-        async
-        crossOrigin="anonymous"
-        src={ADSENSE_SCRIPT_SRC}
-      />
-      {children}
-    </>
-  );
+  return <>{children}</>;
 }

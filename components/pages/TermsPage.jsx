@@ -14,7 +14,7 @@ function TermsOfService() {
       <p>
         These Terms govern your use of <strong>sushihanabi.uk</strong> and online ordering with Sushi Hanabi Ltd,
         123 Meridian Place, London, E14 9FF. By using the site you agree to these Terms and our{" "}
-        <Link href="/privacy-policy" className="text-vermilion underline underline-offset-2">Privacy Policy</Link>.
+        <Link href="/privacy-policy/" className="text-vermilion underline underline-offset-2">Privacy Policy</Link>.
       </p>
 
       <h2 className="font-display text-2xl font-semibold text-fg">2. Online orders</h2>
@@ -59,7 +59,7 @@ function TermsOfService() {
       <p>
         <a href="mailto:sushihanabiltd@gmail.com" className="text-vermilion underline underline-offset-2">sushihanabiltd@gmail.com</a>
         {" "}·{" "}
-        <Link href="/contact" className="text-vermilion underline underline-offset-2">Contact page</Link>
+        <Link href="/contact/" className="text-vermilion underline underline-offset-2">Contact page</Link>
       </p>
     </LegalPage>
   );
