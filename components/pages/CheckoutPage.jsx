@@ -20,7 +20,7 @@ function normalisePhone(raw) {
   return String(raw || "").replace(/[\s().-]/g, "");
 }
 
-function validate(form) {
+function validate(form) { 
   const errors = {};
   if (form.name.trim().length < 2) errors.name = "Please enter your full name.";
   const phone = normalisePhone(form.phone);
