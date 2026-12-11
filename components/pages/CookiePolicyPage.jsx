@@ -2,7 +2,7 @@
 import Link from "next/link";
 import LegalPage from "@/components/restaurant/LegalPage";
 
-function CookiePolicy() {
+function CookiePolicy() { 
   return (
     <LegalPage
       title="Cookie Policy | Sushi Hanabi London"
